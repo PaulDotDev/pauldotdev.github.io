@@ -148,7 +148,7 @@
     if (coverName) {
       const cover = document.createElement("img");
       cover.className = "dialog-cover";
-      cover.src = `assets/${coverName}-cover.webp`;
+      cover.src = `assets/${coverName}-cover.webp?v=green-covers-1`;
       cover.alt = "";
       cover.width = 1536;
       cover.height = 1024;
