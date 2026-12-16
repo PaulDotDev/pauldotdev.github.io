@@ -7,7 +7,7 @@
     <title>Paul Brooks | Full-Stack Software Engineer in Houston, TX</title>
     <meta
       name="description"
-      content="Full-stack software engineer in Houston building React, TypeScript, Python, FastAPI, PostgreSQL, AWS, and generative AI products."
+      content="Houston software engineer building cloud-backed applications and data integrations with Python, FastAPI, AWS, S3, RDS, PostgreSQL, React, and TypeScript."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pauldotdev.github.io/" />
@@ -174,7 +174,83 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="cinematic.css?v=staggered-projects-1" />
-    <script src="portfolio.js?v=staggered-projects-1" defer></script>
+    <style>
+      /* Architecture disclosures: scoped to professional case studies. */
+      .case-study {
+        margin: -8px 0 36px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        scroll-margin-top: 112px;
+      }
+      .case-study > summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 21px 25px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .case-study > summary::-webkit-details-marker { display: none; }
+      .case-study > summary:hover,
+      .case-study[open] > summary { color: var(--lime); }
+      .case-summary-main { display: grid; gap: 5px; }
+      .case-summary-main strong { font-size: 16px; font-weight: 600; line-height: 1.4; }
+      .case-summary-main span { font: 10px/1.6 var(--mono); color: #a3a6aa; }
+      .case-toggle {
+        display: grid;
+        place-items: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--lime);
+        font-size: 20px;
+      }
+      .case-toggle::before { content: "+"; }
+      .case-study[open] .case-toggle::before { content: "−"; }
+      .case-content { border-top: 1px solid var(--line); padding: 28px; }
+      .case-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 27px; margin-bottom: 25px; }
+      .case-content h4 { font: 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--lime); margin: 0 0 10px; }
+      .case-content p, .case-content li { font-size: 14px; line-height: 1.75; color: #bfc6d0; }
+      .case-content .case-figure { margin: 0 0 16px; padding: 20px; border: 1px solid var(--line); border-radius: 9px; background: #0b0c0e; }
+      .case-content .case-figure-proposed { border-style: dashed; }
+      .case-figure figcaption { font: 11px/1.5 var(--mono); color: #d5fb7a; margin-bottom: 14px; }
+      .case-figure-proposed figcaption { color: #c5c8d1; }
+      .case-flow { display: flex; align-items: stretch; gap: 22px; list-style: none; padding: 0; margin: 0; }
+      .case-flow > li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 13px; border: 1px solid #d5fb7a45; border-radius: 6px; background: #151a14; overflow-wrap: anywhere; }
+      .case-flow > li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -22px; width: 21px; text-align: center; transform: translateY(-50%); color: var(--lime); font-size: 16px; }
+      .case-flow-proposed > li { border-color: #ffffff26; background: #17191e; }
+      .case-flow-proposed > li:not(:last-child)::after { color: #a3a6aa; }
+      .case-flow .case-destination { display: block; padding: 6px 7px; border: 1px solid #d5fb7a25; border-radius: 4px; }
+      .case-flow strong { color: var(--ink); font-size: 13px; line-height: 1.45; }
+      .case-flow span { color: #a7aeb7; font-size: 11px; line-height: 1.5; }
+      .case-content .case-caption { margin-top: 13px; color: #a7aeb7; font-size: 12px; }
+      .case-content .case-list { margin: 8px 0 24px; padding-left: 19px; }
+      .case-list > li + li { margin-top: 7px; }
+      .case-result { border-left: 2px solid var(--lime); padding: 0 0 0 15px; margin: 24px 0 27px; }
+      .case-result p { color: #dbe8ba; }
+      .case-proposal { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 23px; }
+      .case-proposal h4 { color: #c5c8d1; }
+      .case-proposal > p { margin-bottom: 15px; }
+      .case-proposal .case-list { margin-bottom: 0; }
+      @media (max-width: 960px) {
+        .case-study { scroll-margin-top: 90px; margin-bottom: 28px; }
+        .case-content { padding: 20px; }
+        .case-overview { grid-template-columns: 1fr; gap: 17px; }
+        .case-flow { flex-direction: column; gap: 21px; }
+        .case-flow > li:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -22px; left: 50%; width: 20px; transform: translateX(-50%); }
+      }
+      @media (max-width: 480px) {
+        .case-study > summary { padding: 16px; gap: 12px; }
+        .case-content { padding: 15px; }
+        .case-content .case-figure { padding: 13px; }
+      }
+    </style>
+    <script src="portfolio.js?v=architecture-case-studies-1" defer></script>
     <script
       src="assets/sculpture.bundle.js?v=staggered-projects-1"
       defer
@@ -208,7 +284,7 @@
         >
         <div class="nav-links" id="navlinks">
           <a href="#highlights">Projects <span>04</span></a
-          ><a href="#about">About</a><a href="#resume">Résumé</a
+          ><a href="#about">About</a><a href="#experience">Experience</a><a href="#resume">Résumé</a
           ><a class="nav-contact" href="#contact"
             >Let’s talk <span aria-hidden="true">↗</span></a
           >
@@ -590,13 +666,77 @@
             <div>
               <h3>Software Engineer</h3>
               <p>
-                Owned production services and cloud processing workflows across
-                React/TypeScript interfaces, Node.js/Python services,
-                PostgreSQL, model integrations, and AWS.
+                Built and supported cloud-backed production services for a generative
+                music platform, including FastAPI APIs, Amazon S3 object storage
+                and Amazon RDS for PostgreSQL metadata.
               </p>
             </div>
             <span class="experience-arrow" aria-hidden="true">↗</span>
           </div>
+          <details class="case-study" id="case-phonon" data-case-study="phonon">
+            <summary>
+              <span class="case-summary-main">
+                <strong>Cloud architecture · Generative audio platform</strong>
+                <span>CASE STUDY / FASTAPI / S3 / RDS / POSTGRESQL</span>
+              </span>
+              <span class="case-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-content">
+              <div class="case-overview">
+                <div>
+                  <h4>Business challenge</h4>
+                  <p>Long generation times created friction for users of a generative music platform. The application also needed to manage generated assets and the data that described them.</p>
+                </div>
+                <div>
+                  <h4>My contribution</h4>
+                  <p>As a software engineer, I worked across the React interface, Python/FastAPI backend, AWS storage and relational data layer, diagnosing API and data-flow bottlenecks.</p>
+                </div>
+              </div>
+              <figure class="case-figure">
+                <figcaption>Production experience — simplified logical architecture</figcaption>
+                <ol class="case-flow" role="list">
+                  <li><strong>React / TypeScript</strong><span>Client interface</span></li>
+                  <li><strong>Python / FastAPI</strong><span>Application API</span></li>
+                  <li class="case-destinations">
+                    <strong>Storage layer</strong>
+                    <span class="case-destination"><b>Amazon S3</b> — Assets</span>
+                    <span class="case-destination"><b>Amazon RDS</b> — PostgreSQL metadata</span>
+                  </li>
+                </ol>
+                <p class="case-caption">The application uses S3 for objects and PostgreSQL on RDS to store related metadata. This is a logical view; hosting, networking, schemas and processing internals are intentionally omitted.</p>
+              </figure>
+              <h4>Implementation details</h4>
+              <ul class="case-list">
+                <li>Developed backend services using FastAPI on AWS, integrating application workflows with S3 and RDS.</li>
+                <li>Used S3 for object storage and PostgreSQL for asset metadata, keeping large binary objects outside the relational database while retaining structured records for queries.</li>
+                <li>Investigated bottlenecks across the API and data-processing path using SQL, production metrics and cloud logs.</li>
+              </ul>
+              <div class="case-result">
+                <h4>Business outcome</h4>
+                <p>Supported changes that shortened the reported generation wait from roughly 3–5 minutes to 60–90 seconds. The architecture also separated object storage from relational metadata, making it possible to manage and query asset information independently.</p>
+              </div>
+              <div class="case-proposal">
+                <h4>Reference design · Proposed, not a production claim</h4>
+                <p>Here is how I would extend the architecture to decouple long-running generation from synchronous API requests and make failures easier to isolate.</p>
+                  <figure class="case-figure case-figure-proposed">
+                    <figcaption>Proposed architecture — asynchronous generation path</figcaption>
+                    <ol class="case-flow case-flow-proposed" role="list">
+                      <li><strong>Client</strong><span>Submit generation request</span></li>
+                      <li><strong>API Gateway + Lambda</strong><span>Validate / enqueue request</span></li>
+                      <li><strong>Amazon SQS</strong><span>Buffer work</span></li>
+                      <li><strong>Container worker</strong><span>Run longer processing tasks</span></li>
+                      <li><strong>S3 + RDS</strong><span>Store output and job state</span></li>
+                    </ol>
+                    <p class="case-caption">API Gateway and Lambda would handle short request/control operations; a worker would perform generation independently. A separate status endpoint could read job state from RDS.</p>
+                  </figure>
+                <ul class="case-list">
+                  <li>Use unique job identifiers and idempotent workers; configure retries and a dead-letter queue for repeated failures.</li>
+                  <li>Use scoped IAM roles, private S3 access, managed secrets and database connection controls; consider RDS Proxy for Lambda access where appropriate.</li>
+                  <li>Monitor queue age, job failures and end-to-end latency in CloudWatch. Choose worker compute based on observed runtime, concurrency and model requirements.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
           <div class="experience-row">
             <span class="experience-company"
               >Toptal<span>PRODUCT / CONSULTING</span></span
@@ -604,13 +744,83 @@
             <div>
               <h3>Software Engineer Consultant</h3>
               <p>
-                Modernized client-facing applications across React and
-                TypeScript front ends and API-first back ends, preserving
-                business continuity and quality across releases.
+                Built and modernized client applications, including a centralized
+                healthcare platform using React and FastAPI and ETL pipelines
+                integrating Quickbase data with AWS.
               </p>
             </div>
             <span class="experience-arrow" aria-hidden="true">↗</span>
           </div>
+          <details class="case-study" id="case-toptal" data-case-study="toptal">
+            <summary>
+              <span class="case-summary-main">
+                <strong>Data engineering · Healthcare data integration</strong>
+                <span>CASE STUDY / QUICKBASE / ETL / AWS / REACT / FASTAPI</span>
+              </span>
+              <span class="case-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="case-content">
+              <div class="case-overview">
+                <div>
+                  <h4>Business challenge</h4>
+                  <p>A healthcare organization with rural subsidiaries needed to bring information from separate workflows into a centralized platform, reduce duplicate data entry and make updates available across teams.</p>
+                </div>
+                <div>
+                  <h4>My contribution</h4>
+                  <p>As a Toptal consultant, I developed data integration pipelines from Quickbase to AWS and worked on a React/FastAPI platform that centralized information and supported real-time updates.</p>
+                </div>
+              </div>
+              <figure class="case-figure">
+                <figcaption>Production experience — integration workflow</figcaption>
+                <ol class="case-flow" role="list">
+                  <li><strong>Quickbase</strong><span>Source application data</span></li>
+                  <li><strong>ETL pipelines</strong><span>Extract, transform, load</span></li>
+                  <li><strong>AWS</strong><span>Integration destination</span></li>
+                </ol>
+                <p class="case-caption">The project involved extracting Quickbase data and loading transformed data into AWS. The specific destination service and scheduling mechanism are not specified.</p>
+              </figure>
+              <figure class="case-figure">
+                <figcaption>Production experience — application workflow</figcaption>
+                <ol class="case-flow" role="list">
+                  <li><strong>Subsidiary teams</strong><span>Healthcare operations</span></li>
+                  <li><strong>React</strong><span>Centralized interface</span></li>
+                  <li><strong>FastAPI</strong><span>Backend APIs</span></li>
+                  <li><strong>Shared workflows</strong><span>Integrated information</span></li>
+                </ol>
+                <p class="case-caption">This represents the separate application view. The exact connection between the ETL destination and application API is not shown.</p>
+              </figure>
+              <h4>Implementation details</h4>
+              <ul class="case-list">
+                <li>Built ETL pipelines that extracted data from Quickbase and transformed it for ingestion into AWS.</li>
+                <li>Worked on the React frontend and FastAPI backend of a shared platform used across subsidiaries, including data integration and de-duplication workflows.</li>
+                <li>Used SQL and application data to validate integrations, investigate defects and support reporting and releases.</li>
+              </ul>
+              <div class="case-result">
+                <h4>Business outcome</h4>
+                <p>Centralized information, supported real-time updates and reduced duplicate data-entry errors across the participating teams. No quantified improvement is claimed.</p>
+              </div>
+              <div class="case-proposal">
+                <h4>Reference design · Proposed, not a production claim</h4>
+                <p>For a future healthcare integration, I would build a replayable, incremental batch pipeline that separates raw source data from curated analytical datasets.</p>
+                  <figure class="case-figure case-figure-proposed">
+                    <figcaption>Proposed architecture — analytics-ready ETL</figcaption>
+                    <ol class="case-flow case-flow-proposed" role="list">
+                      <li><strong>Quickbase API</strong><span>Incremental extraction</span></li>
+                      <li><strong>Amazon S3</strong><span>Raw landing zone</span></li>
+                      <li><strong>AWS Glue</strong><span>Validate and transform</span></li>
+                      <li><strong>Amazon S3</strong><span>Curated datasets</span></li>
+                      <li><strong>Amazon Athena</strong><span>SQL reporting</span></li>
+                    </ol>
+                    <p class="case-caption">EventBridge would schedule Step Functions to orchestrate a Lambda extraction task and Glue transformation, with retries and checkpointing. For slower or heavier extraction, use longer-running compute instead of Lambda.</p>
+                  </figure>
+                <ul class="case-list">
+                  <li>Persist a source watermark and use stable record identifiers to deduplicate repeated extracts. Advance checkpoints only after successful processing.</li>
+                  <li>Validate schema and required fields, quarantine rejected records, and reconcile source and curated counts. Store curated analytics data in partitioned Parquet where appropriate.</li>
+                  <li>Use least-privilege IAM, encryption, managed secrets, logging without sensitive data, audit trails and restricted access. Assess privacy requirements and applicable healthcare obligations before deployment; this is not a compliance certification.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
       <section id="stack">
@@ -823,10 +1033,10 @@
                         >
                         <ul>
                           <li>
-                            Owned production services and cloud processing
-                            workflows for a generative AI music platform across
-                            React/TypeScript interfaces, Node.js/Python
-                            services, PostgreSQL, model integrations, and AWS.
+                            Owned production services and cloud processing workflows
+                            across React/TypeScript, Node.js and Python/FastAPI;
+                            integrated Amazon S3 object storage with PostgreSQL
+                            metadata on Amazon RDS.
                           </li>
                           <li>
                             Diagnosed API and data-flow bottlenecks with SQL,
@@ -852,10 +1062,10 @@
                             deployment, and production support.
                           </li>
                           <li>
-                            Used SQL and application data to validate
-                            integrations, investigate defects, support
-                            reporting, and translate business requirements into
-                            maintainable technical releases.
+                            Built Quickbase-to-AWS ETL pipelines and contributed
+                            to a centralized React/FastAPI healthcare platform;
+                            supported integration validation, SQL reporting
+                            and data de-duplication.
                           </li>
                         </ul>
                       </li>

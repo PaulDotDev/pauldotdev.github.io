@@ -63,27 +63,30 @@
   });
   const projects = {
     phonon: {
-      name: "Phonon Studio AI",
+      name: "Phonon",
       category: "01 / GENERATIVE MUSIC",
       intro:
         "A generative AI music platform where slow processing created a visible product bottleneck.",
       role: "Software Engineer",
       contributions: [
-        "Owned production services and cloud processing workflows across React/TypeScript interfaces, Node.js/Python services, PostgreSQL, model integrations, and AWS.",
+        "Owned production services and cloud processing workflows across React/TypeScript interfaces, Node.js and Python/FastAPI services, model integrations, and AWS.",
+        "Integrated Amazon S3 object storage with PostgreSQL metadata on Amazon RDS.",
         "Diagnosed API and data-flow bottlenecks using SQL, production metrics, and cloud logs.",
       ],
       focus:
-        "Connected the interface, APIs, data flows, model integrations, and AWS infrastructure to improve the end-to-end generation path.",
+        "Separated object storage from relational metadata and investigated performance across the interface, APIs, data flows, model integrations, and cloud workflows.",
       outcome:
         "Supported changes that reduced generation time from roughly 3–5 minutes to 60–90 seconds.",
       tech: [
         "React",
         "TypeScript",
         "Node.js",
-        "Python",
-        "AWS",
+        "Python / FastAPI",
+        "Amazon S3",
+        "Amazon RDS / PostgreSQL",
         "Generative AI",
       ],
+      caseStudy: "case-phonon",
       link: "https://phonon.studio/",
       linkLabel: "Visit Phonon",
     },
@@ -147,6 +150,7 @@
   const dialog = document.getElementById("projectDialog");
   const content = document.getElementById("dialogContent");
   let opener = null;
+  let pendingCaseStudy = null;
   function openProject(id, button) {
     const project = projects[id];
     if (!project) return;
@@ -221,6 +225,19 @@
     resume.textContent = "View full résumé ↗";
     resume.addEventListener("click", () => dialog.close());
     actions.append(link, resume);
+    if (project.caseStudy) {
+      const caseStudy = document.createElement("a");
+      caseStudy.className = "text-link";
+      caseStudy.href = "#" + project.caseStudy;
+      caseStudy.textContent = "Read architecture case study ↗";
+      caseStudy.addEventListener("click", (event) => {
+        event.preventDefault();
+        track(`project_${id}_case_study`);
+        pendingCaseStudy = document.getElementById(project.caseStudy);
+        dialog.close();
+      });
+      actions.append(caseStudy);
+    }
     const next = document.createElement("button");
     next.className = "dialog-next";
     next.type = "button";
@@ -276,8 +293,31 @@
   });
   dialog.addEventListener("close", () => {
     document.body.style.overflow = "";
-    opener?.focus({ preventScroll: true });
+    if (pendingCaseStudy) {
+      const study = pendingCaseStudy;
+      pendingCaseStudy = null;
+      study.open = true;
+      if (location.hash !== "#" + study.id) location.hash = study.id;
+      study.scrollIntoView({ block: "start" });
+      study.querySelector("summary")?.focus({ preventScroll: true });
+    } else {
+      opener?.focus({ preventScroll: true });
+    }
   });
+  const caseStudies = [...document.querySelectorAll("details[data-case-study]")];
+  caseStudies.forEach((study) => {
+    study.addEventListener("toggle", () => {
+      if (study.open) track(`case_study_${study.dataset.caseStudy}_open`);
+    });
+  });
+  function revealCaseStudy() {
+    const study = caseStudies.find((item) => "#" + item.id === location.hash);
+    if (!study) return;
+    study.open = true;
+    requestAnimationFrame(() => study.scrollIntoView({ block: "start" }));
+  }
+  addEventListener("hashchange", revealCaseStudy);
+  revealCaseStudy();
 })();
 
 (() => {
