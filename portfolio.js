@@ -279,26 +279,22 @@
     if (pendingCaseStudy) {
       const study = pendingCaseStudy;
       pendingCaseStudy = null;
-      study.open = true;
       if (location.hash !== "#" + study.id) location.hash = study.id;
       study.scrollIntoView({ block: "start" });
-      study.querySelector("summary")?.focus({ preventScroll: true });
+      study.focus({ preventScroll: true });
     } else {
       opener?.focus({ preventScroll: true });
     }
   });
-  const caseStudies = [...document.querySelectorAll("details[data-case-study]")];
-  caseStudies.forEach((study) => {
-    let wasOpen = study.open;
-    study.addEventListener("toggle", () => {
-      if (study.open && !wasOpen) track(`case_study_${study.dataset.caseStudy}_open`);
-      wasOpen = study.open;
+  const caseStudies = [...document.querySelectorAll("[data-case-study]")];
+  document.querySelectorAll("details[data-reference]").forEach((reference) => {
+    reference.addEventListener("toggle", () => {
+      if (reference.open) track(`case_study_${reference.dataset.reference}_reference_open`);
     });
   });
   function revealCaseStudy() {
     const study = caseStudies.find((item) => "#" + item.id === location.hash);
     if (!study) return;
-    study.open = true;
     requestAnimationFrame(() => study.scrollIntoView({ block: "start" }));
   }
   addEventListener("hashchange", revealCaseStudy);
