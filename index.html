@@ -3,665 +3,91 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0c0e" />
-    <title>Paul Brooks | Full-Stack Software Engineer in Houston, TX</title>
-    <meta
-      name="description"
-      content="Houston software engineer building cloud-backed applications and data integrations with Python, FastAPI, AWS, S3, RDS, PostgreSQL, React, and TypeScript."
-    />
+    <meta name="theme-color" content="#f9fbf4" />
+    <title>Paul Brooks | Cloud, Data &amp; Software Engineering</title>
+    <meta name="description" content="Paul Brooks is a Houston-based software engineer building cloud-backed applications, data integrations, and reliable software systems with AWS, Python, FastAPI, PostgreSQL, React, and TypeScript." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pauldotdev.github.io/" />
-    <meta
-      property="og:title"
-      content="Paul Brooks | Full-Stack Software Engineer"
-    />
-    <meta
-      property="og:description"
-      content="Full-stack software engineer building reliable production applications and generative AI products."
-    />
-    <meta
-      property="og:image"
-      content="https://pauldotdev.github.io/assets/phonon-cover.png"
-    />
-    <meta
-      property="og:image:alt"
-      content="Abstract glass and titanium sound-wave sculpture for Phonon"
-    />
+    <meta property="og:title" content="Paul Brooks | Cloud, Data &amp; Software Engineering" />
+    <meta property="og:description" content="Cloud architecture, data engineering, and software built to make real work simpler." />
+    <meta property="og:image" content="https://pauldotdev.github.io/assets/cloudscape.webp" />
+    <meta property="og:image:alt" content="Sunlit green hills and soft white clouds" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Paul Brooks | Full-Stack Software Engineer"
-    />
-    <meta
-      name="twitter:description"
-      content="Full-stack software engineer building reliable production applications and generative AI products."
-    />
-    <meta
-      name="twitter:image"
-      content="https://pauldotdev.github.io/assets/phonon-cover.png"
-    />
-    <style>
-      .page-loader {
-        position: fixed;
-        inset: 0;
-        z-index: 10000;
-        display: grid;
-        place-items: center;
-        background: #0b0c0e;
-        color: #f2f2ed;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition:
-          opacity 0.24s ease,
-          visibility 0.24s;
-        contain: layout paint;
-      }
-      .is-loading .page-loader {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-      .loader-content {
-        text-align: center;
-        font-family: Arial, sans-serif;
-      }
-      .loader-monogram {
-        font-size: 64px;
-        font-weight: 700;
-        letter-spacing: -8px;
-        line-height: 1;
-        padding-right: 8px;
-      }
-      .loader-monogram span {
-        color: #d5fb7a;
-      }
-      .loader-name {
-        margin: 22px 0 26px;
-        font-size: 10px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-      }
-      .loader-track {
-        width: 112px;
-        height: 1px;
-        margin: auto;
-        background: #292c27;
-        overflow: hidden;
-      }
-      .loader-track::after {
-        content: "";
-        display: block;
-        width: 45%;
-        height: 100%;
-        background: #d5fb7a;
-        animation: loader-sweep 1s ease-in-out infinite;
-      }
-      .loader-label {
-        margin: 16px 0 0;
-        color: #92968f;
-        font-size: 10px;
-        letter-spacing: 0.12em;
-      }
-      @keyframes loader-sweep {
-        from {
-          transform: translateX(-110%);
-        }
-        to {
-          transform: translateX(330%);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .page-loader {
-          transition: none;
-        }
-        .loader-track::after {
-          animation: none;
-          width: 100%;
-        }
-      }
-    </style>
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const started = performance.now();
-        const minimum = matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? 0
-          : 550;
-        let finished = false,
-          timer;
-        root.classList.add("is-loading");
-        function dismiss() {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timer);
-          root.classList.remove("is-loading");
-          window.removeEventListener("portfolio:scene-settled", ready);
-          window.removeEventListener("error", failed, true);
-          window.removeEventListener("keydown", dismiss);
-        }
-        function ready() {
-          clearTimeout(timer);
-          timer = setTimeout(
-            dismiss,
-            Math.max(0, minimum - (performance.now() - started)),
-          );
-        }
-        function failed(event) {
-          if (
-            event.target?.tagName === "SCRIPT" &&
-            event.target.src.includes("sculpture.bundle.js")
-          )
-            ready();
-        }
-        // Independent of the deferred scripts: a failed asset can never lock the page.
-        timer = setTimeout(dismiss, 2200);
-        window.addEventListener("portfolio:scene-settled", ready, {
-          once: true,
-        });
-        window.addEventListener("error", failed, true);
-        window.addEventListener("keydown", dismiss);
-        window.addEventListener("pageshow", (event) => {
-          if (event.persisted) dismiss();
-        });
-      })();
-    </script>
+    <meta name="twitter:title" content="Paul Brooks | Cloud, Data &amp; Software Engineering" />
+    <meta name="twitter:description" content="Cloud architecture, data engineering, and software built to make real work simpler." />
+    <meta name="twitter:image" content="https://pauldotdev.github.io/assets/cloudscape.webp" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="cinematic.css?v=staggered-projects-1" />
-    <style>
-      /* Architecture disclosures: scoped to professional case studies. */
-      .case-study {
-        margin: -8px 0 36px;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--surface);
-        scroll-margin-top: 112px;
-      }
-      .case-study > summary {
-        list-style: none;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 21px 25px;
-        cursor: pointer;
-        color: var(--ink);
-      }
-      .case-study > summary::-webkit-details-marker { display: none; }
-      .case-study > summary:hover,
-      .case-study[open] > summary { color: var(--lime); }
-      .case-summary-main { display: grid; gap: 5px; }
-      .case-summary-main strong { font-size: 16px; font-weight: 600; line-height: 1.4; }
-      .case-summary-main span { font: 10px/1.6 var(--mono); color: #a3a6aa; }
-      .case-toggle {
-        display: grid;
-        place-items: center;
-        flex: 0 0 34px;
-        width: 34px;
-        height: 34px;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        color: var(--lime);
-        font-size: 20px;
-      }
-      .case-toggle::before { content: "+"; }
-      .case-study[open] .case-toggle::before { content: "−"; }
-      .case-content { border-top: 1px solid var(--line); padding: 28px; }
-      .case-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 27px; margin-bottom: 25px; }
-      .case-content h4 { font: 11px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--lime); margin: 0 0 10px; }
-      .case-content p, .case-content li { font-size: 14px; line-height: 1.75; color: #bfc6d0; }
-      .case-content .case-figure { margin: 0 0 16px; padding: 20px; border: 1px solid var(--line); border-radius: 9px; background: #0b0c0e; }
-      .case-content .case-figure-proposed { border-style: dashed; }
-      .case-figure figcaption { font: 11px/1.5 var(--mono); color: #d5fb7a; margin-bottom: 14px; }
-      .case-figure-proposed figcaption { color: #c5c8d1; }
-      .case-flow { display: flex; align-items: stretch; gap: 22px; list-style: none; padding: 0; margin: 0; }
-      .case-flow > li { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 13px; border: 1px solid #d5fb7a45; border-radius: 6px; background: #151a14; overflow-wrap: anywhere; }
-      .case-flow > li:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -22px; width: 21px; text-align: center; transform: translateY(-50%); color: var(--lime); font-size: 16px; }
-      .case-flow-proposed > li { border-color: #ffffff26; background: #17191e; }
-      .case-flow-proposed > li:not(:last-child)::after { color: #a3a6aa; }
-      .case-flow .case-destination { display: block; padding: 6px 7px; border: 1px solid #d5fb7a25; border-radius: 4px; }
-      .case-flow strong { color: var(--ink); font-size: 13px; line-height: 1.45; }
-      .case-flow span { color: #a7aeb7; font-size: 11px; line-height: 1.5; }
-      .case-content .case-caption { margin-top: 13px; color: #a7aeb7; font-size: 12px; }
-      .case-content .case-list { margin: 8px 0 24px; padding-left: 19px; }
-      .case-list > li + li { margin-top: 7px; }
-      .case-result { border-left: 2px solid var(--lime); padding: 0 0 0 15px; margin: 24px 0 27px; }
-      .case-result p { color: #dbe8ba; }
-      .case-proposal { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 23px; }
-      .case-proposal h4 { color: #c5c8d1; }
-      .case-proposal > p { margin-bottom: 15px; }
-      .case-proposal .case-list { margin-bottom: 0; }
-      @media (max-width: 960px) {
-        .case-study { scroll-margin-top: 90px; margin-bottom: 28px; }
-        .case-content { padding: 20px; }
-        .case-overview { grid-template-columns: 1fr; gap: 17px; }
-        .case-flow { flex-direction: column; gap: 21px; }
-        .case-flow > li:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -22px; left: 50%; width: 20px; transform: translateX(-50%); }
-      }
-      @media (max-width: 480px) {
-        .case-study > summary { padding: 16px; gap: 12px; }
-        .case-content { padding: 15px; }
-        .case-content .case-figure { padding: 13px; }
-      }
-    </style>
-    <script src="portfolio.js?v=architecture-case-studies-1" defer></script>
-    <script
-      src="assets/sculpture.bundle.js?v=staggered-projects-1"
-      defer
-    ></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="cinematic.css?v=warm-cloud-1" />
+    <script src="portfolio.js?v=warm-cloud-1" defer></script>
   </head>
   <body>
-    <div
-      class="page-loader"
-      role="status"
-      aria-live="polite"
-      aria-label="Loading portfolio"
-    >
-      <div class="loader-content" aria-hidden="true">
-        <div class="loader-monogram">p<span>b</span></div>
-        <p class="loader-name">Paul Brooks</p>
-        <div class="loader-track"></div>
-        <p class="loader-label">Preparing the experience</p>
-      </div>
-    </div>
-    <a class="skip-link" href="#highlights">Skip to projects</a>
-    <div class="progress" id="progress"></div>
+    <a class="skip-link" href="#hero">Skip to content</a>
+    <div class="progress" id="progress" aria-hidden="true"></div>
     <nav id="nav" aria-label="Main navigation">
       <div class="nav-inner">
-        <a class="brand" href="#top" aria-label="Paul Brooks, home"
-          ><span class="brand-mark" aria-hidden="true">p<span>b</span></span
-          ><span
-            >Paul Brooks<span class="brand-role"
-              >INDEPENDENT MIND. FULL-STACK ENGINEER.</span
-            ></span
-          ></a
-        >
+        <a class="brand" href="#top" aria-label="Paul Brooks, home">
+          <span class="brand-mark" aria-hidden="true">pb<span>.</span></span>
+          <span class="brand-name">Paul Brooks<span class="brand-role">Software engineer</span></span>
+        </a>
         <div class="nav-links" id="navlinks">
-          <a href="#highlights">Projects <span>04</span></a
-          ><a href="#about">About</a><a href="#experience">Experience</a><a href="#resume">Résumé</a
-          ><a class="nav-contact" href="#contact"
-            >Let’s talk <span aria-hidden="true">↗</span></a
-          >
+          <a href="#experience">Experience</a>
+          <a href="#highlights">Projects</a>
+          <a href="#about">About</a>
+          <a href="#resume">Résumé</a>
+          <a class="nav-contact" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
         </div>
-        <button
-          class="nav-toggle"
-          id="navToggle"
-          aria-label="Open navigation"
-          aria-controls="navlinks"
-          aria-expanded="false"
-        >
-          <span></span><span></span>
-        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false"><span></span><span></span></button>
       </div>
     </nav>
     <main id="top">
       <header class="hero" id="hero">
-        <div class="hero-aura" aria-hidden="true"></div>
-        <div
-          class="hero-render"
-          id="scene3d"
-          role="img"
-          aria-label="An interactive, flowing chrome sculpture with glass and iridescent reflections. Drag horizontally to rotate, or use the Rotate sculpture button."
-        >
-          <div class="render-fallback" aria-hidden="true"></div>
-        </div>
-        <div class="wrap hero-content">
-          <div class="hero-topline">
-            <span class="availability"
-              ><i></i> OPEN TO SOFTWARE ENGINEERING ROLES</span
-            ><span class="mono location"
-              >BASED IN TEXAS · BUILDING EVERYWHERE</span
-            >
-          </div>
+        <div class="wrap hero-grid">
           <div class="hero-copy">
-            <div class="eyebrow">ENGINEERING × IMAGINATION</div>
-            <h1>
-              Complexity,<br /><span>beautifully</span><br />engineered<span
-                class="lime"
-                >.</span
-              >
-            </h1>
-            <div class="hero-description">
-              <span class="description-mark" aria-hidden="true">↳</span>
-              <p>
-                I’m Paul. I turn ambitious ideas into<br />thoughtful
-                interfaces, intelligent systems,<br />and software built for the
-                real world.
-              </p>
-            </div>
+            <p class="hero-status"><span></span> Open to new opportunities</p>
+            <h1>Hi, I’m Paul.<br />I make complex<br class="hero-break" /> systems <em>simpler.</em></h1>
+            <p class="hero-description">I’m a Houston-based software engineer with a passion for cloud architecture, data engineering, and building thoughtful applications that make real work easier.</p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#highlights"
-                >Discover my work <span aria-hidden="true">↗</span></a
-              ><a class="text-link" href="#resume"
-                >The experience behind it <span aria-hidden="true">↗</span></a
-              >
+              <a class="btn btn-primary" href="#experience">Explore my experience <span aria-hidden="true">↘</span></a>
+              <a class="btn btn-secondary" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-links">
+              <a href="https://github.com/PaulDotDev" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.linkedin.com/in/paul-brooks-15b23523a/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href="#resume">My résumé <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="sculpture-caption">
-            <span class="sculpture-number">01 / FORM STUDY</span
-            ><span>Continuous form.<br />Considered detail.</span>
-          </div>
-          <div class="scene-toolbar" aria-label="Sculpture controls">
-            <span class="scene-hint" id="renderStatus" role="status"
-              >Preparing the sculpture</span
-            >
-            <div class="material-controls" aria-label="Sculpture material">
-              <button class="active" data-material="chrome" aria-pressed="true">
-                Chrome</button
-              ><button data-material="glass" aria-pressed="false">Glass</button>
+          <div class="hero-landscape">
+            <img src="assets/cloudscape.webp" alt="Soft white clouds float above sunlit rolling green hills" width="1200" height="675" fetchpriority="high" />
+            <div class="hero-image-note">
+              <span class="cloud-symbol" aria-hidden="true"><span></span></span>
+              <div><strong>Cloud-minded. People-focused.</strong><span>Engineering for the real world.</span></div>
             </div>
-            <button
-              class="icon-button"
-              id="rotateScene"
-              aria-label="Rotate sculpture"
-            >
-              ↻</button
-            ><button
-              class="icon-button"
-              id="motionToggle"
-              aria-label="Pause motion"
-              aria-pressed="false"
-            >
-              Ⅱ</button
-            ><button
-              class="detail-control"
-              id="qualityToggle"
-              aria-label="Toggle rendering detail"
-              aria-pressed="true"
-            >
-              High detail
-            </button>
           </div>
-        </div>
-        <div class="hero-bottom wrap">
-          <a href="#highlights" class="scroll-cue"
-            ><span aria-hidden="true">↓</span> SCROLL TO DISCOVER</a
-          >
-          <div class="hero-fields">
-            Full-stack engineering <span>/</span> AI &amp; agentic systems
-            <span>/</span> Cloud architecture
-          </div>
-          <span class="mono edition">PORTFOLIO — 2026</span>
         </div>
       </header>
-      <div class="proof-strip wrap" aria-label="Experience highlights">
-        <div>
-          <span class="proof-kicker">BUILT &amp; SHIPPED WITH</span
-          ><span class="proof-name"
-            ><a href="https://phonon.studio/" target="_blank" rel="noopener"
-              >Phonon</a
-            ><span class="muted"> / </span
-            ><a href="https://www.toptal.com/" target="_blank" rel="noopener"
-              >Toptal</a
-            ></span
-          >
-        </div>
-        <div>
-          <span class="proof-kicker">OPEN-SOURCE BUILDER</span
-          ><a
-            class="proof-name"
-            href="https://github.com/PaulDotDev/Cerebra"
-            target="_blank"
-            rel="noopener"
-            >Cerebra <span class="small-arrow" aria-hidden="true">↗</span></a
-          >
-        </div>
-        <div>
-          <span class="proof-kicker">2024 COLOSSEUM RENAISSANCE</span
-          ><a class="proof-name" href="#resume"
-            >Top 5 finish<span class="lime">.</span></a
-          >
+      <div class="wrap">
+        <div class="proof-strip" aria-label="Career highlights">
+          <div class="proof-item"><span>Professional experience</span><strong><a href="https://phonon.studio/" target="_blank" rel="noopener">Phonon</a><span class="proof-dot"> · </span><a href="https://www.toptal.com/" target="_blank" rel="noopener">Toptal</a></strong></div>
+          <div class="proof-item"><span>Open-source development</span><strong><a href="https://github.com/PaulDotDev/Cerebra" target="_blank" rel="noopener">Cerebra <span class="proof-arrow" aria-hidden="true">↗</span></a></strong></div>
+          <div class="proof-item"><span>2024 Colosseum Renaissance</span><strong><a href="#resume">Top 5 hackathon finish <span class="proof-arrow" aria-hidden="true">↗</span></a></strong></div>
         </div>
       </div>
-      <section id="highlights" class="work-section">
+      <section id="experience" class="experience-section">
         <div class="wrap">
           <div class="section-heading">
             <div>
-              <span class="eyebrow">01 — PROJECTS</span>
-              <h2>
-                Built from an idea.<br /><span class="muted"
-                  >Made for the real world.</span
-                >
-              </h2>
+              <p class="section-label">Professional experience</p>
+              <h2>Cloud &amp; data, in practice.</h2>
             </div>
-            <p>
-              The architecture. The interface. The last mile.<br />Work I’ve
-              owned across the whole stack.
-            </p>
+            <p>Two projects that show how I approach real systems, solve engineering problems, and support business outcomes.</p>
           </div>
-          <div class="project-grid">
-            <article class="project project-phonon">
-              <button
-                class="project-visual"
-                data-project="phonon"
-                aria-label="Explore Phonon"
-              >
-                <img
-                  src="assets/phonon-cover.webp"
-                  alt="Abstract glass and titanium sound-wave sculpture"
-                  loading="lazy"
-                  width="1536"
-                  height="1024"
-                /><span class="visual-topline">PHONON / GENERATIVE AUDIO</span
-                ><span class="visual-wordmark">Sound.<br />Reimagined.</span
-                ><span class="visual-arrow" aria-hidden="true">↗</span
-                ><span class="visual-bottomline">FROM CONCEPT TO LAUNCH</span>
-              </button>
-              <div class="project-info">
-                <div class="project-title">
-                  <h3>Phonon</h3>
-                  <span class="project-index">01</span>
-                </div>
-                <p>
-                  Helped reduce AI generation time from 3–5 minutes to 60–90
-                  seconds across the product, services, and cloud workflows.
-                </p>
-                <div class="project-meta">
-                  <span>Full-stack · Generative AI · AWS</span
-                  ><button class="text-link" data-project="phonon">
-                    Inside the build <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-            <article class="project project-cerebra">
-              <button
-                class="project-visual"
-                data-project="cerebra"
-                aria-label="Explore Cerebra"
-              >
-                <img
-                  src="assets/cerebra-cover.webp"
-                  alt="Abstract interlocking optical-glass architecture"
-                  loading="lazy"
-                  width="1536"
-                  height="1024"
-                /><span class="visual-topline"
-                  >CEREBRA / OPEN-SOURCE PROJECT</span
-                ><span class="visual-wordmark"
-                  >Intelligence.<br />Connected.</span
-                ><span class="visual-arrow" aria-hidden="true">↗</span
-                ><span class="visual-bottomline"
-                  >MODULAR BY DESIGN. OPEN BY DEFAULT.</span
-                >
-              </button>
-              <div class="project-info">
-                <div class="project-title">
-                  <h3>Cerebra</h3>
-                  <span class="project-index">02</span>
-                </div>
-                <p>
-                  An open-source orchestration platform that gives AI agents a
-                  modular architecture for working together.
-                </p>
-                <div class="project-meta">
-                  <span>Rust · TypeScript · Python · IPFS</span
-                  ><button class="text-link" data-project="cerebra">
-                    Inside the build <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="project-grid project-grid-followup">
-            <article class="project project-votex">
-              <button
-                class="project-visual"
-                data-project="votex"
-                aria-label="Explore Votex"
-              >
-                <img
-                  src="assets/votex-cover.webp"
-                  alt="Conceptual glass ballot descending into a polished titanium sculpture"
-                  loading="lazy"
-                  decoding="async"
-                  width="1536"
-                  height="1024"
-                />
-                <span class="visual-topline">VOTEX / INDEPENDENT PROJECT</span>
-                <span class="visual-wordmark">Trust.<br />Built in.</span>
-                <span class="visual-arrow" aria-hidden="true">↗</span>
-                <span class="visual-bottomline">VERIFIABLE BY DESIGN</span>
-              </button>
-              <div class="project-info">
-                <div class="project-title">
-                  <h3>Votex</h3>
-                  <span class="project-index">03</span>
-                </div>
-                <p>
-                  Secure, verifiable voting on Solana, with on-chain Rust
-                  programs paired with Realms governance.
-                </p>
-                <div class="project-meta">
-                  <span>Rust · Solana · Realms</span>
-                  <button class="text-link" data-project="votex">
-                    Inside the build <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-            <article class="project project-saberdao">
-              <button
-                class="project-visual"
-                data-project="saber"
-                aria-label="Explore SaberDAO"
-              >
-                <img
-                  src="assets/saberdao-cover.webp"
-                  alt="Conceptual optical-glass bridge passing between flowing chrome shells"
-                  loading="lazy"
-                  decoding="async"
-                  width="1536"
-                  height="1024"
-                />
-                <span class="visual-topline">SABERDAO / PORTFOLIO PROJECT</span>
-                <span class="visual-wordmark"
-                  >Real assets.<br />Real responsibility.</span
-                >
-                <span class="visual-arrow" aria-hidden="true">↗</span>
-                <span class="visual-bottomline">A SECURE PATH FORWARD</span>
-              </button>
-              <div class="project-info">
-                <div class="project-title">
-                  <h3>SaberDAO</h3>
-                  <span class="project-index">04</span>
-                </div>
-                <p>
-                  Leading a protocol’s safe decommissioning and building a
-                  secure path for users to recover their assets.
-                </p>
-                <div class="project-meta">
-                  <span>TypeScript · Rust · DeFi</span>
-                  <button class="text-link" data-project="saber">
-                    Inside the build <span aria-hidden="true">↗</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section id="about" class="about-section">
-        <div class="wrap about-grid">
-          <div>
-            <span class="eyebrow">02 — THE ENGINEER BEHIND IT</span>
-            <h2>
-              A different path.<br /><span class="muted">A higher bar.</span>
-            </h2>
-            <div class="career-note">
-              <span class="eyebrow">THE THROUGH LINE</span>
-              <p>
-                Thoughtful systems.<br />Production software.<br /><span
-                  >Reliable at every layer.</span
-                >
-              </p>
-            </div>
-            <div class="about-signature">
-              Paul Brooks<span>FULL-STACK ENGINEER / HOUSTON, TX</span>
-            </div>
-          </div>
-          <div class="about-copy">
-            <p class="about-lead">
-              I build full-stack production applications where reliability,
-              clarity, and practical delivery matter.
-            </p>
-            <p>
-              My work spans React and TypeScript interfaces, Node.js and Python
-              services, relational databases, cloud infrastructure, and AI
-              integrations. I take ownership from the interface through
-              production support.
-            </p>
-            <div class="principles">
-              <div>
-                <span>01</span>
-                <h3>Think in systems.</h3>
-                <p>
-                  The interface, the APIs, the data, and the infrastructure are
-                  one product.
-                </p>
-              </div>
-              <div>
-                <span>02</span>
-                <h3>Own the outcome.</h3>
-                <p>
-                  From architecture through deployment, observability, and the
-                  next iteration.
-                </p>
-              </div>
-              <div>
-                <span>03</span>
-                <h3>Make the details count.</h3>
-                <p>
-                  Reliability and a considered user experience belong in the
-                  same conversation.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="experience">
-        <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">03 — EXPERIENCE</span>
-              <h2>
-                Where ideas<br /><span class="muted">became impact.</span>
-              </h2>
-            </div>
-            <a class="text-link" href="#resume"
-              >View full résumé <span aria-hidden="true">↗</span></a
-            >
-          </div>
+          <article class="experience-card">
           <div class="experience-row">
             <span class="experience-company"
-              >Phonon<span>GENERATIVE AI / MUSIC</span></span
+              >Phonon<span>Generative AI · music</span></span
             >
             <div>
               <h3>Software Engineer</h3>
@@ -671,13 +97,12 @@
                 and Amazon RDS for PostgreSQL metadata.
               </p>
             </div>
-            <span class="experience-arrow" aria-hidden="true">↗</span>
           </div>
           <details class="case-study" id="case-phonon" data-case-study="phonon" open>
             <summary>
               <span class="case-summary-main">
                 <strong>Cloud architecture · Generative audio platform</strong>
-                <span>CASE STUDY / FASTAPI / S3 / RDS / POSTGRESQL</span>
+                <span>FastAPI · Amazon S3 · Amazon RDS · PostgreSQL</span>
               </span>
               <span class="case-toggle" aria-hidden="true"></span>
             </summary>
@@ -705,15 +130,19 @@
                 </ol>
                 <p class="case-caption">The application uses S3 for objects and PostgreSQL on RDS to store related metadata. This is a logical view; hosting, networking, schemas and processing internals are intentionally omitted.</p>
               </figure>
-              <h4>Implementation details</h4>
-              <ul class="case-list">
+              <div class="case-delivery">
+                <div class="case-implement">
+                  <h4>Implementation details</h4>
+                  <ul class="case-list">
                 <li>Developed backend services using FastAPI on AWS, integrating application workflows with S3 and RDS.</li>
                 <li>Used S3 for object storage and PostgreSQL for asset metadata, keeping large binary objects outside the relational database while retaining structured records for queries.</li>
                 <li>Investigated bottlenecks across the API and data-processing path using SQL, production metrics and cloud logs.</li>
               </ul>
-              <div class="case-result">
+                </div>
+                <div class="case-result">
                 <h4>Business outcome</h4>
                 <p>Supported changes that shortened the reported generation wait from roughly 3–5 minutes to 60–90 seconds. The architecture also separated object storage from relational metadata, making it possible to manage and query asset information independently.</p>
+              </div>
               </div>
               <div class="case-proposal">
                 <h4>Reference design · Proposed, not a production claim</h4>
@@ -737,9 +166,11 @@
               </div>
             </div>
           </details>
+          </article>
+          <article class="experience-card">
           <div class="experience-row">
             <span class="experience-company"
-              >Toptal<span>PRODUCT / CONSULTING</span></span
+              >Toptal<span>Product · consulting</span></span
             >
             <div>
               <h3>Software Engineer Consultant</h3>
@@ -749,13 +180,12 @@
                 integrating Quickbase data with AWS.
               </p>
             </div>
-            <span class="experience-arrow" aria-hidden="true">↗</span>
           </div>
           <details class="case-study" id="case-toptal" data-case-study="toptal" open>
             <summary>
               <span class="case-summary-main">
                 <strong>Data engineering · Healthcare data integration</strong>
-                <span>CASE STUDY / QUICKBASE / ETL / AWS / REACT / FASTAPI</span>
+                <span>Quickbase · ETL · AWS · React · FastAPI</span>
               </span>
               <span class="case-toggle" aria-hidden="true"></span>
             </summary>
@@ -789,15 +219,19 @@
                 </ol>
                 <p class="case-caption">This represents the separate application view. The exact connection between the ETL destination and application API is not shown.</p>
               </figure>
-              <h4>Implementation details</h4>
-              <ul class="case-list">
+              <div class="case-delivery">
+                <div class="case-implement">
+                  <h4>Implementation details</h4>
+                  <ul class="case-list">
                 <li>Built ETL pipelines that extracted data from Quickbase and transformed it for ingestion into AWS.</li>
                 <li>Worked on the React frontend and FastAPI backend of a shared platform used across subsidiaries, including data integration and de-duplication workflows.</li>
                 <li>Used SQL and application data to validate integrations, investigate defects and support reporting and releases.</li>
               </ul>
-              <div class="case-result">
+                </div>
+                <div class="case-result">
                 <h4>Business outcome</h4>
                 <p>Centralized information, supported real-time updates and reduced duplicate data-entry errors across the participating teams. No quantified improvement is claimed.</p>
+              </div>
               </div>
               <div class="case-proposal">
                 <h4>Reference design · Proposed, not a production claim</h4>
@@ -821,15 +255,94 @@
               </div>
             </div>
           </details>
+          </article>
         </div>
       </section>
-      <section id="stack">
+      <section id="highlights" class="work-section">
         <div class="wrap">
-          <div class="sec-head">
-            <span class="eyebrow">04 — TOOLKIT</span>
-            <h2 class="display">Tools of the craft.</h2>
+          <div class="section-heading">
+            <div><p class="section-label">Selected work</p><h2>Ideas brought to life.</h2></div>
+            <p>A few projects where I’ve put curiosity, collaboration, and hands-on engineering to work.</p>
           </div>
-          <div class="stack reveal">
+          <div class="project-grid">
+            <article class="project">
+              <button class="project-visual" data-project="phonon" aria-label="Explore Phonon" type="button">
+                <img src="assets/phonon-cover.webp" alt="Abstract glass and titanium sound-wave sculpture" loading="lazy" decoding="async" width="1536" height="1024" />
+                <span class="visual-arrow" aria-hidden="true">↗</span>
+              </button>
+              <div class="project-info">
+                <p class="project-category">Generative AI music</p>
+                <h3>Phonon</h3>
+                <p>Helped reduce AI generation time from 3–5 minutes to 60–90 seconds across the product, services, and cloud workflows.</p>
+                <p class="project-tech">Full-stack · Generative AI · AWS</p>
+                <button class="text-link" data-project="phonon" type="button">Explore project <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+            <article class="project">
+              <button class="project-visual" data-project="cerebra" aria-label="Explore Cerebra" type="button">
+                <img src="assets/cerebra-cover.webp" alt="Abstract interlocking optical-glass architecture" loading="lazy" decoding="async" width="1536" height="1024" />
+                <span class="visual-arrow" aria-hidden="true">↗</span>
+              </button>
+              <div class="project-info">
+                <p class="project-category">Open-source AI systems</p>
+                <h3>Cerebra</h3>
+                <p>An open-source orchestration platform that gives AI agents a modular architecture for working together.</p>
+                <p class="project-tech">Rust · TypeScript · Python · IPFS</p>
+                <button class="text-link" data-project="cerebra" type="button">Explore project <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+            <article class="project">
+              <button class="project-visual" data-project="votex" aria-label="Explore Votex" type="button">
+                <img src="assets/votex-cover.webp" alt="Conceptual glass ballot descending into a polished titanium sculpture" loading="lazy" decoding="async" width="1536" height="1024" />
+                <span class="visual-arrow" aria-hidden="true">↗</span>
+              </button>
+              <div class="project-info">
+                <p class="project-category">On-chain governance</p>
+                <h3>Votex</h3>
+                <p>Secure, verifiable voting on Solana, with on-chain Rust programs paired with Realms governance.</p>
+                <p class="project-tech">Rust · Solana · Realms</p>
+                <button class="text-link" data-project="votex" type="button">Explore project <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+            <article class="project">
+              <button class="project-visual" data-project="saber" aria-label="Explore SaberDAO" type="button">
+                <img src="assets/saberdao-cover.webp" alt="Conceptual optical-glass bridge passing between flowing chrome shells" loading="lazy" decoding="async" width="1536" height="1024" />
+                <span class="visual-arrow" aria-hidden="true">↗</span>
+              </button>
+              <div class="project-info">
+                <p class="project-category">Protocol engineering</p>
+                <h3>SaberDAO</h3>
+                <p>Leading a protocol’s safe decommissioning and building a secure path for users to recover their assets.</p>
+                <p class="project-tech">TypeScript · Rust · DeFi</p>
+                <button class="text-link" data-project="saber" type="button">Explore project <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="about-section">
+        <div class="wrap about-grid">
+          <div class="about-intro">
+            <p class="section-label">A little about me</p>
+            <h2>Curious by nature.<br /><span>Thoughtful by design.</span></h2>
+            <p>I enjoy understanding how things work, connecting the pieces, and turning complicated ideas into useful technology.</p>
+            <p>My experience spans Python and Node.js services, React interfaces, relational databases, AWS infrastructure, and AI integrations. I care about writing software that's reliable, easy to understand, and built with the people using it in mind.</p>
+            <a class="text-link" href="#resume">More on my background <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="principles">
+            <article><span class="principle-icon cloud-icon" aria-hidden="true"><i></i></span><div><h3>Cloud architecture</h3><p>Designing and supporting backend services, storage, and dependable application workflows on AWS.</p></div></article>
+            <article><span class="principle-icon data-icon" aria-hidden="true"><i></i></span><div><h3>Data engineering</h3><p>Connecting sources, integrating information, and making clean, useful data available to teams.</p></div></article>
+            <article><span class="principle-icon systems-icon" aria-hidden="true"><i></i></span><div><h3>Full-stack engineering</h3><p>Bringing interfaces, APIs, and data together with a practical approach to delivery and reliability.</p></div></article>
+          </div>
+        </div>
+      </section>
+<section id="stack">
+        <div class="wrap">
+          <div class="section-heading">
+            <div><p class="section-label">Technical toolkit</p><h2>Technologies I work with.</h2></div>
+            <p>From building APIs to deploying applications and making data accessible.</p>
+          </div>
+          <div class="stack">
             <div class="stack-rows">
               <div class="stack-row">
                 <div class="cat">Languages &amp; frameworks</div>
@@ -905,20 +418,16 @@
           </div>
         </div>
       </section>
-      <section id="resume">
+<section id="resume">
         <div class="wrap">
-          <div class="sec-head">
-            <span class="eyebrow">05 — RÉSUMÉ</span>
-            <h2 class="display">The full picture.</h2>
-            <p>
-              Built to read quickly while still capturing the full story:
-              experience, education, and the certifications I bring to the work.
-            </p>
+          <div class="section-heading">
+            <div><p class="section-label">Résumé</p><h2>My background, at a glance.</h2></div>
+            <p>Experience, education, and the professional credentials I bring to the work.</p>
           </div>
           <div class="resume-overview">
             <div>
               <span class="eyebrow">EXPERIENCE</span
-              ><strong>Product to production.</strong
+              ><strong>Software engineering</strong
               ><span>Phonon · Toptal</span>
             </div>
             <div>
@@ -929,7 +438,7 @@
             <div>
               <span class="eyebrow">CONTINUING LEARNING</span
               ><strong>Cloud, data &amp; security</strong
-              ><span>Eight professional certificates</span>
+              ><span>Professional certificates</span>
             </div>
           </div>
           <details class="resume-details" id="resumeDetails" open>
@@ -939,7 +448,7 @@
                 ><span
                   >Experience, achievements, education &amp; credentials</span
                 ></span
-              ><span class="disclosure-icon" aria-hidden="true">+</span>
+              ><span class="disclosure-icon" aria-hidden="true"></span>
             </summary>
             <div class="resume-tools">
               <span>Paul Brooks / Full-Stack Engineer</span
@@ -947,7 +456,7 @@
                 Print / Save PDF <span aria-hidden="true">↗</span>
               </button>
             </div>
-            <div class="resume-card reveal">
+            <div class="resume-card">
               <div class="resume-grid">
                 <aside class="resume-sidebar">
                   <div>
@@ -1111,76 +620,33 @@
       </section>
       <section id="contact" class="contact-section">
         <div class="wrap">
-          <div class="contact-top">
-            <span class="availability"
-              ><i></i> OPEN TO SOFTWARE ENGINEERING ROLES</span
-            ><span class="mono">THE NEXT CHAPTER</span>
-          </div>
-          <h2>
-            Let’s build<br />something <span>exceptional.</span
-            ><a
-              href="https://www.linkedin.com/in/paul-brooks-15b23523a/"
-              target="_blank"
-              rel="noopener"
-              aria-label="Connect with Paul on LinkedIn"
-              >↗</a
-            >
-          </h2>
-          <div class="contact-actions">
-            <a
-              class="btn btn-primary"
-              href="mailto:brooks.paul3811@gmail.com"
-              data-analytics-event="email_contact"
-              >Email Paul <span aria-hidden="true">↗</span></a
-            ><a
-              class="text-link"
-              href="https://www.linkedin.com/in/paul-brooks-15b23523a/"
-              target="_blank"
-              rel="noopener"
-              data-analytics-event="linkedin_contact"
-              >Connect on LinkedIn <span aria-hidden="true">↗</span></a
-            ><span>Based in Houston, Texas. Open to the right team.</span>
-          </div>
-          <div class="contact-bottom">
-            <p>
-              An ambitious idea. A hard engineering problem.<br />A team that
-              cares about the details. Let’s talk.
-            </p>
+          <div class="contact-card">
             <div>
-              <a
-                href="https://github.com/PaulDotDev"
-                target="_blank"
-                rel="noopener"
-                >GitHub ↗</a
-              ><a
-                href="https://www.linkedin.com/in/paul-brooks-15b23523a/"
-                target="_blank"
-                rel="noopener"
-                >LinkedIn ↗</a
-              ><a
-                href="https://www.credly.com/users/paul-brooks.ec0875eb/badges/credly"
-                target="_blank"
-                rel="noopener"
-                >Credentials ↗</a
-              >
+              <p class="section-label">Get in touch</p>
+              <h2>Let’s build something good.</h2>
+              <p>I'm always excited to connect with people who care about thoughtful technology and meaningful work. If you’re building a team or have an interesting problem to solve, I'd love to hear from you.</p>
+              <div class="contact-actions">
+                <a class="btn btn-primary" href="mailto:brooks.paul3811@gmail.com" data-analytics-event="email_contact">Email me <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-secondary" href="https://www.linkedin.com/in/paul-brooks-15b23523a/" target="_blank" rel="noopener" data-analytics-event="linkedin_contact">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="contact-aside">
+              <span class="cloud-symbol" aria-hidden="true"><span></span></span>
+              <p><strong>Houston, Texas</strong><br />Open to new opportunities</p>
+              <a href="https://github.com/PaulDotDev" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://www.credly.com/users/paul-brooks.ec0875eb/badges/credly" target="_blank" rel="noopener">Credentials <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
       </section>
     </main>
-    <footer class="wrap">
-      <a href="#top">Paul Brooks<span class="lime">.</span></a
-      ><span>CONSIDERED DESIGN. RELIABLE ENGINEERING.</span
-      ><a class="back-to-top" href="#top"
-        >Back to top <span aria-hidden="true">↑</span></a
-      ><span>© 2026</span>
+    <footer class="wrap footer">
+      <a class="footer-brand" href="#top">Paul Brooks<span>.</span></a>
+      <span>© 2026 Paul Brooks</span>
+      <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
-    <dialog
-      class="project-dialog"
-      id="projectDialog"
-      aria-labelledby="dialogTitle"
-    >
-      <button class="dialog-close" aria-label="Close project details">✕</button>
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" type="button" aria-label="Close project details">✕</button>
       <div class="dialog-content" id="dialogContent"></div>
     </dialog>
   </body>

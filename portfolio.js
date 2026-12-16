@@ -13,23 +13,6 @@
     const target = event.target.closest("[data-analytics-event]");
     if (target) track(target.dataset.analyticsEvent);
   });
-  // A missing local asset should explain the problem rather than stay loading.
-  window.addEventListener(
-    "error",
-    (event) => {
-      if (
-        event.target?.tagName === "SCRIPT" &&
-        event.target.src.includes("sculpture.bundle.js")
-      ) {
-        document.getElementById("renderStatus").textContent =
-          "3D file missing — keep the assets folder beside index.html.";
-        document.querySelectorAll(".scene-toolbar button").forEach((button) => {
-          button.disabled = true;
-        });
-      }
-    },
-    true,
-  );
   const nav = document.getElementById("nav");
   const progress = document.getElementById("progress");
   const toggle = document.getElementById("navToggle");
@@ -306,8 +289,10 @@
   });
   const caseStudies = [...document.querySelectorAll("details[data-case-study]")];
   caseStudies.forEach((study) => {
+    let wasOpen = study.open;
     study.addEventListener("toggle", () => {
-      if (study.open) track(`case_study_${study.dataset.caseStudy}_open`);
+      if (study.open && !wasOpen) track(`case_study_${study.dataset.caseStudy}_open`);
+      wasOpen = study.open;
     });
   });
   function revealCaseStudy() {
@@ -382,30 +367,4 @@
     { passive: true },
   );
   markSection();
-  if (
-    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    "IntersectionObserver" in window
-  ) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 },
-    );
-    document
-      .querySelectorAll(
-        ".section-heading,.project,.support-project,.about-copy,.experience-row,.resume-overview",
-      )
-      .forEach((element) => {
-        if (element.getBoundingClientRect().top > innerHeight) {
-          element.classList.add("reveal-item");
-          observer.observe(element);
-        }
-      });
-  }
 })();
