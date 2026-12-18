@@ -13,7 +13,7 @@ const small=new Set(["CPV","COM","SYC","MUS","STP","DJI","GMB","GNQ","LSO","SWZ"
 const mapFaces=new Map(), pinNodes=new Map();
 const make=(name,attrs)=>{const n=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const values=d=>d[yr==="2025"?6:7];
-const color=v=>!v?"url(#no-data)":v[2]<20?"#875070":v[2]<40?"#bc5964":v[2]<60?"#ec795b":"#ffd28a";
+const color=v=>!v?"url(#no-data)":v[2]<20?"#615584":v[2]<40?"#a56377":v[2]<60?"#db9563":"#ffd993";
 const announce=d=>name(d)+" · "+(values(d)?pct(values(d)[2]):A("noData"));
 function showProfile(code){
  const d=byCode.get(code),v=values(d);
@@ -34,7 +34,10 @@ function repaint(){
  chooser.value=selected;showProfile(selected);
 }
 function hint(code){
- const d=byCode.get(code);tip.textContent=announce(d);tip.hidden=false;
+ const d=byCode.get(code);tip.replaceChildren();
+ const title=document.createElement("strong"),detail=document.createElement("span");
+ title.textContent=name(d);detail.textContent=t(d[3])+" · "+(values(d)?pct(values(d)[2]):A("noData"));
+ tip.append(title,detail);tip.hidden=false;
  const [,x,y]=atlasGeo[code];const pt=map.createSVGPoint();pt.x=x;pt.y=y;const m=map.getScreenCTM();
  if(!m){tip.hidden=true;return;}
  const b=$("map-canvas").getBoundingClientRect(),at=pt.matrixTransform(m);
@@ -80,6 +83,8 @@ for(const d of atlasPlaces){
 }
 function localize(){
  document.querySelectorAll("[data-map-t]").forEach(n=>{n.textContent=A(n.dataset.mapT);});
+ const extra=lang==="fr"?{workbench:"ATELIER DE RECHERCHE",shape:"Affiner la comparaison",filterNote:"Comparez des lieux pour un même indicateur et à la même date.",footTag:"FEMMES · LEADERSHIP · AFRIQUE"}:{workbench:"RESEARCH WORKBENCH",shape:"Shape your comparison",filterNote:"Choose the same measure and snapshot to compare places fairly.",footTag:"WOMEN · LEADERSHIP · AFRICA"};
+ document.querySelectorAll("[data-style-t]").forEach(n=>n.textContent=extra[n.dataset.styleT]);
  map.setAttribute("aria-label",A("mapLabel"));
  order=atlasPlaces.slice().sort((a,b)=>name(a).localeCompare(name(b),lang)).map(d=>d[0]);
  options(chooser,order.map(code=>[code,name(byCode.get(code))]),selected);

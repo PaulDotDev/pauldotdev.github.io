@@ -79,7 +79,14 @@ function drawReports(){
  const query=normalized($("search").value.trim()),kind=s.theme.value, y=s.reportYear.value;
  const matches=reports.filter(d=>(y==="all"||String(d[2])===y)&&(kind==="all"||d[4]===kind||(d[4]==="both"&&kind!=="both"))&&normalized([d[0],d[1],d[2],t(d[3]),t(d[4]),d[5],d[6]].join(" ")).includes(query));
  const grid=$("reports");grid.replaceChildren();
- matches.forEach(d=>{const card=el("article","report");card.append(el("span","pill",t(d[3])+" · "+d[2]),el("h3","",(lang==="en"?d[0]:d[1])+" · "+t(d[4])),el("p","",lang==="en"?d[5]:d[6]),anchor(reportBase+d[7],t("readReport")));grid.append(card);});
+ matches.forEach((d,i)=>{
+ const card=el("article","report"+(i===0?" report-lead":""));
+ const mark=el("span","report-year",String(d[2]));mark.setAttribute("aria-hidden","true");
+ const inner=el("div","report-copy"), meta=el("span","report-meta",t(d[3])+" · "+d[2]);
+ const title=el("h3","",lang==="en"?d[0]:d[1]),kind=el("p","report-kind",t(d[4]));
+ const excerpt=el("p","report-dek",lang==="en"?d[5]:d[6]),a=anchor(reportBase+d[7],t("readReport"));a.className="report-link";
+ inner.append(meta,title,kind,excerpt,a);card.append(mark,inner);grid.append(card);
+ });
  $("archive-count").textContent=matches.length?matches.length+" "+t("reports"):t("noReports");
 }
 function setLang(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-alt]").forEach(e=>e.alt=t(e.dataset.alt));document.querySelectorAll("[data-placeholder]").forEach(e=>e.placeholder=t(e.dataset.placeholder));document.querySelectorAll("[data-t-aria]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.tAria)));document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));draw();drawReports();}
