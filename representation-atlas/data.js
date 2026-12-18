@@ -1,14 +1,5 @@
 "use strict";
 const IPU={2025:"https://data.ipu.org/women-ranking/?date_month=1&date_year=2025",2026:"https://data.ipu.org/women-ranking/?date_month=1&date_year=2026"};
-const places=[
- ["RWA","Rwanda","Rwanda","east","Chamber of Deputies","Chambre des députés",[51,80,63.8],[51,80,63.8]],
- ["ZAF","South Africa","Afrique du Sud","south","National Assembly","Assemblée nationale",[174,390,44.6],[179,400,44.8]],
- ["NAM","Namibia","Namibie","south","National Assembly","Assemblée nationale",[39,96,40.6],[44,104,42.3]],
- ["SEN","Senegal","Sénégal","west","National Assembly","Assemblée nationale",[68,165,41.2],[68,165,41.2]],
- ["GHA","Ghana","Ghana","west","Parliament","Parlement",[40,275,14.6],[40,276,14.5]],
- ["DZA","Algeria","Algérie","north","National People’s Assembly","Assemblée populaire nationale",[32,407,7.9],[32,407,7.9]],
- ["NGA","Nigeria","Nigéria","west","House of Representatives","Chambre des représentants",[14,360,3.9],[15,356,4.2]]
-];
 const samples=[
  ["fiction-a","Demo jurisdiction A","Territoire fictif A","demo","Fictional candidate list","Liste fictive de candidatures",[31,100,31]],
  ["fiction-b","Demo jurisdiction B","Territoire fictif B","demo","Fictional candidate list","Liste fictive de candidatures",[19,50,38]],

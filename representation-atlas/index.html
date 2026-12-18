@@ -4,28 +4,60 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An independent design concept for exploring women's political representation across Africa.">
 <title>Representation Atlas · MEWC concept</title>
-<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="geo.js" defer></script><script src="app.js" defer></script><script src="map.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#explore" data-t="skip">Skip to the explorer</a>
 <header class="mast"><div class="wrap nav">
 <a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M8 24c5 0 8-3 12-12 4 9 7 12 12 12M11 28c4 0 7-1 9-4 2 3 5 4 9 4" fill="none" stroke="#fff4e8" stroke-width="2.4" stroke-linecap="round"/></svg><span>Representation Atlas<small data-t="brandSub">MEWC DESIGN CONCEPT</small></span></a>
-<nav aria-label="Main"><a href="#explore" data-t="navExplore">Explorer</a><a href="#archive" data-t="navArchive">Election archive</a><a href="#methods" data-t="navMethods">Sources &amp; methods</a></nav>
+<nav aria-label="Main"><a href="#map" data-map-t="nav">Africa map</a><a href="#explore" data-t="navExplore">Explorer</a><a href="#archive" data-t="navArchive">Election archive</a><a href="#methods" data-t="navMethods">Sources &amp; methods</a></nav>
 <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button></div>
 </div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid">
-<div class="intro"><p class="eyebrow" data-t="heroTag">WOMEN • LEADERSHIP • AFRICA</p><h1 data-t="heroTitle">Who has a seat at the table?</h1><p class="lede" data-t="heroText">Explore women’s representation in African parliaments. Compare the numbers, then read the election reporting behind them.</p><div class="hero-actions"><a class="button primary" href="#explore" data-t="heroCta">Explore the data</a><a class="plain" href="#archive" data-t="heroArchive">Read election briefings</a></div><p class="demo" data-t="heroNote">Independent demo for Make Every Woman Count. Not an official MEWC publication.</p></div>
-<figure class="hero-figure"><img width="520" height="430" src="africa.svg" alt="Illustrated map of Africa highlighting the demo’s selected countries" data-alt="mapAlt"><figcaption><span data-t="mapTitle">African parliaments</span><span data-t="mapSub">Selected countries · demo coverage</span></figcaption></figure>
-</div></section>
+<section class="atlas-hero" id="map" aria-labelledby="atlas-title">
+ <div class="wrap landing">
+  <div class="title-line"><div><p class="eyebrow" data-map-t="kicker">AFRICA’S POLITICAL REPRESENTATION ATLAS</p>
+  <h1 id="atlas-title" data-map-t="title">Who holds the seats?</h1>
+  <p class="lede" data-map-t="intro">Explore women’s representation in national parliaments across Africa, one country at a time.</p></div>
+  <div class="hero-note"><span class="badge" data-map-t="independent">INDEPENDENT CONCEPT FOR MEWC</span>
+  <a href="#explore" class="text-link" data-map-t="exploreLink">Open the data explorer</a></div></div>
+  <div class="atlas-board">
+   <div class="map-stage">
+    <div class="map-toolbar">
+     <label><span data-map-t="country">Find a country</span><select id="map-country"></select></label>
+     <label><span data-map-t="snapshot">Snapshot</span><select id="map-year"></select></label>
+     <button id="map-depth" type="button" aria-pressed="true" data-map-t="depth">3D depth</button>
+    </div>
+    <div class="map-canvas" id="map-canvas">
+     <svg id="africa-map" viewBox="80 24 705 505" aria-label="Interactive map of Africa. Use the country menu or arrow keys on the map." role="group">
+      <defs><pattern id="no-data" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#562e48"/><path d="M0 0V6" stroke="#956c88" stroke-width="1.1"/></pattern></defs>
+      <g class="map-graticule" aria-hidden="true"><ellipse cx="399" cy="286" rx="183" ry="111"/><ellipse cx="399" cy="286" rx="244" ry="157"/><ellipse cx="399" cy="286" rx="306" ry="207"/><path d="M90 287H775M400 37V515M120 172H755M120 402H755"/></g>
+      <g class="map-floor" aria-hidden="true"><ellipse cx="420" cy="394" rx="285" ry="119"/></g>
+      <g id="map-shadows" aria-hidden="true"></g><g id="map-countries"></g><g id="map-pins"></g>
+     </svg>
+     <div class="map-tooltip" id="map-tooltip" hidden aria-hidden="true"></div><button id="map-zoom" type="button" aria-pressed="false" aria-label="Zoom to selected country"><span aria-hidden="true">+</span></button>
+    </div>
+    <div class="map-legend"><span data-map-t="legend">Women’s share of filled seats</span><div class="scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><small>0–19% / 20–39% / 40–59% / 60%+</small><span class="missing-key"><i></i><span data-map-t="noData">No figure</span></span></div>
+    <p class="map-help" data-map-t="mapHelp">Hover to preview. Click or tap to keep a country selected. On the keyboard, enter the map and use arrow keys and Enter.</p>
+   </div>
+   <aside class="map-profile" id="map-profile" aria-labelledby="profile-name">
+    <header><span class="eyebrow" data-map-t="profile">COUNTRY BRIEF</span><span class="profile-chip" id="profile-code"></span></header>
+    <div class="country-content"><p id="profile-region"></p><h2 id="profile-name"></h2><div id="profile-metric"></div><p id="profile-count"></p><p id="profile-change"></p></div>
+    <div class="country-links"><a href="#explore" class="button primary" id="profile-explore" data-map-t="compare">Compare in explorer</a><a href="https://data.ipu.org/women-ranking/?date_month=1&amp;date_year=2026" class="text-link" id="profile-source" target="_blank" rel="noopener" data-map-t="source">View IPU source</a><a href="#archive" class="text-link" id="profile-archive" hidden data-map-t="archiveLink">See related MEWC briefings</a></div>
+    <button class="share-link" id="profile-share" type="button" data-map-t="share">Copy country link</button><span id="share-status" class="map-sr" role="status"></span><p class="profile-note" data-map-t="profileNote">Lower or single houses only. Published snapshots, not live election results.</p>
+   </aside>
+  </div>
+  <p class="atlas-foot" data-map-t="mapNote">Country coverage follows the African Union’s 55-member list. Boundaries are illustrative and do not express a position on status or sovereignty.</p>
+ </div>
+</section>
 <div class="wrap content">
-<section class="evidence" data-t-aria="glance" aria-label="At a glance">
-<article><span class="eyebrow" data-t="evidence1">RWANDA · JAN 2026</span><strong>63.8<span>%</span></strong><p data-t="evidence1Text">Women held 51 of 80 filled seats in the Chamber of Deputies.</p></article>
-<article><span class="eyebrow" data-t="evidence2">SENEGAL · JAN 2026</span><strong>41.2<span>%</span></strong><p data-t="evidence2Text">Women held 68 of 165 filled seats in the National Assembly.</p></article>
-<article><span class="eyebrow" data-t="evidence3">SAME SOURCE, SAME BASIS</span><strong class="words" data-t="evidence3Num">1 chamber</strong><p data-t="evidence3Text">Lower or single houses only. Upper houses and candidate shares are not combined.</p></article>
+<section class="evidence" aria-label="At a glance" data-t-aria="glance">
+ <article><span class="eyebrow" data-map-t="scope">ATLAS COVERAGE</span><strong>55</strong><p data-map-t="scopeNote">African Union members on the map.</p></article>
+ <article><span class="eyebrow" data-map-t="published">PUBLISHED DATA</span><strong>51</strong><p data-map-t="publishedNote">Countries with figures in the January 2026 snapshot.</p></article>
+ <article><span class="eyebrow" data-map-t="context">CONTEXT FIRST</span><strong class="words" data-map-t="contextWord">1 chamber</strong><p data-map-t="contextNote">Compare only lower or single houses on the same date.</p></article>
 </section>
 <section id="explore" class="band explorer" aria-labelledby="explore-title">
-<header class="band-head"><p class="eyebrow" data-t="dataTag">DATA EXPLORER</p><h2 id="explore-title" data-t="dataTitle">Compare representation</h2><p data-t="dataIntro">Use a common date to compare seats, or switch to a separate fictional example to see how different denominators are handled.</p></header>
+<header class="band-head"><p class="eyebrow" data-t="dataTag">DATA EXPLORER</p><h2 id="explore-title" data-t="dataTitle">Compare representation</h2><p data-t="dataIntro">Compare lower or single chambers at a common date. Fictional candidate data stays separate.</p></header>
 <div class="control-grid"><label><span data-t="measure">Measure</span><select id="measure"></select></label><label><span data-t="region">Region</span><select id="region"></select></label><label><span data-t="period">Snapshot</span><select id="year"></select></label><label><span data-t="country">Focus country</span><select id="country"></select></label></div>
 <div class="results"><div class="result-head"><div><span id="status" class="pill"></span><h3 id="result-title"></h3><p id="result-meta"></p></div><div class="view-switch" role="group" aria-label="Display"><button type="button" data-view="bars" aria-pressed="true" data-t="barView">Bars</button><button type="button" data-view="dots" aria-pressed="false" data-t="dotView">Dots</button><button type="button" data-view="table" aria-pressed="false" data-t="tableView">Table</button></div></div>
 <div id="chart" aria-labelledby="result-title"></div>
@@ -37,7 +69,7 @@
 <section id="archive" class="band archive" aria-labelledby="archive-title"><header class="band-head"><p class="eyebrow" data-t="archiveTag">ELECTION MONITORING</p><h2 id="archive-title" data-t="archiveTitle">Read beyond the numbers</h2><p data-t="archiveIntro">Selected MEWC briefings put election outcomes in context. This is a sample of the archive, not a complete index.</p></header>
 <div class="archive-controls"><label><span data-t="searchLabel">Search the sample archive</span><input id="search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" placeholder="Try Rwanda, Senegal, or elections"></label><label><span data-t="theme">Theme</span><select id="theme"></select></label><label><span data-t="archiveYear">Report year</span><select id="report-year"></select></label></div><div id="reports" class="report-grid"></div><p id="archive-count" role="status" class="count"></p></section>
 <section id="methods" class="band methods" aria-labelledby="methods-title"><header class="band-head"><p class="eyebrow" data-t="methodsTag">OPEN DATA &amp; METHODS</p><h2 id="methods-title" data-t="methodsTitle">Know what you’re comparing</h2><p data-t="methodsIntro">Every published record names its source, date and denominator. Download the rows to reuse them with that context intact.</p></header>
-<div class="methods-grid"><article><h3 data-t="m1">Published snapshots</h3><p data-t="m1p">The explorer uses IPU Parline counts for filled seats in lower or single houses. The dates refer to when the chamber was observed, not when an election took place.</p><a id="source26" target="_blank" rel="noopener" data-t="m1link">Open the Jan. 2026 snapshot</a><br><a id="source25" target="_blank" rel="noopener" data-t="m1link2">Open the Jan. 2025 snapshot</a></article><article><h3 data-t="m2">Illustrative records</h3><p data-t="m2p">The three fictional candidate records are shown only when you choose the sample measure. They are never mixed with published country data.</p><p data-t="m2b">No record is not the same as zero.</p></article><article><h3 data-t="m3">Built for a first review</h3><p data-t="m3p">This demo includes English and French interface text, seven real countries, and a small linked archive. It does not include all 55 country profiles, a live feed, or a production CMS.</p><a href="https://www.mewc.org/" target="_blank" rel="noopener" data-t="m3link">Visit the official MEWC site</a></article></div>
+<div class="methods-grid"><article><h3 data-t="m1">Published snapshots</h3><p data-t="m1p">The explorer uses IPU Parline counts for filled seats in lower or single houses. The dates refer to when the chamber was observed, not when an election took place.</p><a id="source26" target="_blank" rel="noopener" data-t="m1link">Open the Jan. 2026 snapshot</a><br><a id="source25" target="_blank" rel="noopener" data-t="m1link2">Open the Jan. 2025 snapshot</a></article><article><h3 data-t="m2">Illustrative records</h3><p data-t="m2p">The three fictional candidate records are shown only when you choose the sample measure. They are never mixed with published country data.</p><p data-t="m2b">No record is not the same as zero.</p></article><article><h3 data-t="m3">Built for a first review</h3><p data-t="m3p">This demo includes English and French interface text, all 55 African Union members on its map, and a small linked archive. It does not include all 55 country profiles, a live feed, or a production CMS.</p><a href="https://www.mewc.org/" target="_blank" rel="noopener" data-t="m3link">Visit the official MEWC site</a><br><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener" data-map-t="geoSource">Map geometry: Natural Earth</a><br><a href="https://au.int/en/member_states/countryprofiles2" target="_blank" rel="noopener" data-map-t="regionsSource">Member regions: African Union</a></article></div>
 </section>
 </div></main>
 <footer><div class="wrap foot"><div><strong>Representation Atlas</strong><p data-t="footer">Independent design concept for Make Every Woman Count.</p></div><a href="#home" data-t="back">Back to top</a></div></footer>
