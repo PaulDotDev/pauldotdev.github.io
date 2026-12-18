@@ -1,0 +1,6 @@
+shot,kick_seconds,keys_seconds,kick_24fps,keys_24fps,kick_25fps,keys_25fps,kick_30fps,keys_30fps,kick_50fps,keys_50fps,kick_60fps,keys_60fps
+Wake,0.0,0.0,0,0,0,0,0,0,0,0,0,0
+Rail,3.75,3.984375,90,96,94,100,113,120,188,199,225,239
+Reflection,7.5,7.734375,180,186,188,193,225,232,375,387,450,464
+Water,11.25,11.484375,270,276,281,287,338,345,563,574,675,689
+End exclusive,15.0,15.0,360,360,375,375,450,450,750,750,900,900
