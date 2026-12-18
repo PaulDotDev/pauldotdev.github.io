@@ -22,6 +22,21 @@ Frames count from zero at the exact rates shown. Half frames round up. The end i
 
 For a slower rhythm, try [three five-second shots at 96 BPM](https://pauldotdev.github.io/beat-sync/#0-1-1). Created for Phonon with AI assistance.
 
+### Try the cut with editable music
+
+[Download Fifteen Seconds and hear the three previews](https://pauldotdev.github.io/beat-sync/fifteen-seconds/?utm_source=github&utm_medium=readme&utm_campaign=fifteen_seconds). Import **Night Ferry** at 128 BPM for the paper plane sequence above. Set the range from bar 1 to the start of bar 9. Mute the keys and cut only to the kick, then bring the keys back. Do the offbeats make you want to change a cut?
+
+### Free practice material
+
+| What to practice | Start here |
+| --- | --- |
+| Make a sound arrive six frames before the picture | [The First Loaf · Premiere timing guide](beat-sync/first-loaf/) |
+| Fit a theme around an interview without trimming speech | [Podcast intro calculator · Audacity labels](https://pauldotdev.github.io/beat-sync/podcast/) |
+| Test whether the music changes what a viewer thinks happened | [The Last Bus? · three mixes](https://pauldotdev.github.io/beat-sync/last-bus/) |
+| Hear why a count and a rate can move in opposite directions | [Newsroom lab · audio and CSV](https://pauldotdev.github.io/beat-sync/ridership/) |
+
+These resources were made for Phonon with AI assistance.
+
 ## Source
 
 - `index.html` — portfolio content, navigation, gallery, experience, toolkit, résumé, and contact links.
