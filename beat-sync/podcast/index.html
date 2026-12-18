@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtime your podcast intro • Free Audacity label generator</title>
+<meta name="description" content="Keep the host's first word in place. Count backward in bars to place your podcast theme and download a label track for Audacity.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ed;color:#112f2e;font:17px/1.55 system-ui,sans-serif}main{max-width:770px;margin:auto;padding:38px 5%}header,small,footer{font-size:14px}header{font-weight:750;letter-spacing:.13em}h1{font:clamp(40px,7vw,66px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:.45em 0 .35em}h2{font: bold 26px Georgia,serif;margin:1.4em 0 .5em}section{background:#103936;color:white;border-radius:20px;padding:5%;margin:26px 0}
+form{display:flex;flex-wrap:wrap;gap:14px}label{flex:1 1 118px;font-size:14px}input,select,button{font:inherit;color:inherit;background:#20504a;border:1px solid #93b5ac;padding:10px;border-radius:9px}input,select{width:100%;display:block;margin-top:4px;font-size:19px}button{cursor:pointer;font-weight:bold;background:#d8fa83;color:#132f2c}button:disabled{opacity:.5;cursor:default}#track{display:flex;height:49px;margin:24px 0 10px}#track span{background:#a7d7c6;flex:1;border-left:2px solid #103936;display:grid;place-items:center;color:#103936;font-weight:bold}#track span:last-child{background:#ffb691}#status{font-variant-numeric:tabular-nums;color:#d8fa83}details{margin:16px 0}summary{cursor:pointer}pre{font-size:14px;white-space:pre-wrap}a{color:#075f53;text-underline-offset:3px}aside{padding:18px;background:#e3eadb;border-radius:14px}footer{margin-top:30px;border-top:1px solid #a4b9b0;padding-top:18px}li{margin-bottom:12px}ol{padding-left:22px}
+</style>
+<main>
+<header>PHONON &nbsp; / &nbsp; PODCAST EDITING</header>
+<h1>Keep the first word.<br>Move the music.</h1>
+<p>Already cut the interview? Work backward from the host’s entrance to find the start of a theme in 4/4. Export the cues as Audacity labels. No audio upload or sign-in.</p>
+<section aria-label="Intro calculator">
+<form onsubmit="return false">
+<label>First word (sec)<input type="number" min="0" max="86400" step="any" id="word" value="12.4"></label>
+<label>Tempo (BPM)<input type="number" min="30" max="300" step="any" id="tempo" value="96"></label>
+<label>Bars before voice<select id="bars"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+</form>
+<div id="track" aria-hidden="true"></div>
+<p role="status" id="status"></p>
+<button id="save" type="button">Download labels (.txt)</button>
+<details><summary>Inspect cue times in seconds</summary><pre id="preview"></pre></details>
+<small>Each block is one bar. The peach bar marks the fade. The voice enters at the right edge.</small>
+</section>
+<h2>Try it with a cold open</h2>
+<p>A guest says, “The lock was still warm.” You’ve left the host’s question, “Who had the key?”, at 12.400 seconds. A four-bar theme at 96 BPM takes 10 seconds. Starting it at zero would leave two seconds and change hanging before the question.</p>
+<ol>
+<li><b>Anchor the voice.</b> Zoom in on the first breath or consonant you want to hear. Enter its position in seconds from project zero. Keep the speech track fixed.</li>
+<li><b>Place the theme.</b> In Audacity, choose File → Import → Labels and select the downloaded text file. On a separate music track, align the first strong downbeat with the opening label, 2.400 seconds in this example. Trim any pickup you don’t need.</li>
+<li><b>Make room for the question.</b> Select just the music from 9.900 to 12.400 seconds and fade it out. Trim the music after the fade. Play the transition quietly on a phone speaker. Can you hear the start of “Who”? Compare with the music muted.</li>
+</ol>
+<p><b>If the last bar slips,</b> measure four actual bars from the first downbeat to the fifth downbeat. Divide 960 by the elapsed seconds to estimate BPM. Try the result above. For a changing tempo, place the cues by ear. Labels are guides and never change the mix.</p>
+<p><a href="https://manual.audacityteam.org/man/importing_and_exporting_labels.html">Audacity’s label format</a> · <a href="../">Plan a video cut with Beat Sync</a></p>
+<aside><b>Need a theme to test?</b><p id="prompt"></p>
+<a id="studio" href="https://phonon.studio/?utm_source=podcast_cues&amp;utm_medium=tutorial&amp;utm_campaign=backtime">Try the prompt in Phonon ↗</a>
+<p><small>Check the actual tempo before editing. For a recurring show, review <a href="https://phonon.studio/pricing?utm_source=podcast_cues&amp;utm_medium=tutorial&amp;utm_campaign=backtime">monthly plans</a> for downloads and commercial use terms.</small></p></aside>
+<footer>From Paul Brooks, affiliated with Phonon. Created with AI assistance. Calculations run in your browser.</footer>
+</main>
+<script>
+function cues(w,t,n){
+ if(!Number.isFinite(w)||!Number.isFinite(t)||w<0||w>86400||t<30||t>300||![1,2,4,8].includes(n))return {error:"Enter 0–86400 seconds and 30–300 BPM."};
+ const d=240/t;
+ if(w+1e-9<n*d)return {error:"Short by "+(n*d-w).toFixed(6)+" seconds. Choose fewer bars, a faster tempo or a later entrance."};
+ const rows=[];
+ for(let i=0;i<=n;i++){
+ const time=Math.max(0,w-(n-i)*d).toFixed(6);
+ const label=i===n?"Voice in / music out":"Bar "+(i+1)+(i===0?" / theme in":"")+(i===n-1?" / fade starts":"");
+ rows.push([time,time,label]);
+ }
+ return {rows,text:rows.map(r=>r.join("\t")).join("\n")+"\n"};
+}
+const el=id=>document.getElementById(id);
+function render(){
+ const t=el("tempo").valueAsNumber,n=Number(el("bars").value);
+ const {error,rows,text}=cues(el("word").valueAsNumber,t,n);
+ el("save").disabled=!!error;
+ el("preview").textContent=text||"";
+ el("track").replaceChildren();
+ el("prompt").textContent=error?"Choose a valid tempo and entrance to see a theme prompt.":"Instrumental mystery podcast theme in 4/4 at "+t+" BPM. Muted upright bass, soft rim taps, a single felt piano note on beat one. Begin on a clear downbeat. Leave space for speech. No vocals.";
+ if(error){el("status").textContent=error;return}
+ for(let i=1;i<=n;i++){const b=document.createElement("span");b.textContent=i;el("track").append(b)}
+ el("status").textContent="Theme "+Number(rows[0][0])+" s · Fade "+Number(rows[n-1][0])+" s · Voice "+Number(rows[n][0])+" s";
+}
+document.querySelector("form").addEventListener("input",render);
+el("save").onclick=()=>{
+ const url=URL.createObjectURL(new Blob([el("preview").textContent],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="podcast-intro-labels.txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+render();
+</script></html>
