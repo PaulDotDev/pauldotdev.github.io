@@ -2,6 +2,26 @@
 
 A static portfolio with a real-time sculptural chrome-and-glass hero, an editorial project gallery, and accessible project detail dialogs. The existing GitHub Pages workflow deploys the repository without a build step.
 
+## Beat sync for video editors
+
+[Open the free Phonon Beat Sync Calculator](https://pauldotdev.github.io/beat-sync/#0-2-1) to rehearse a cut, copy a soundtrack prompt or share your timing with a collaborator. No account or audio upload required.
+
+### Four shots in 15 seconds
+
+At 120 BPM, 15 seconds fits 7½ bars of 4/4. If you can choose the tempo, 128 BPM gives you eight complete bars. Start on the first downbeat and cut every two bars. Try filming a loop with a locked camera and a single prop.
+
+| Shot | Start | 24 fps | 30 fps | Action |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 0 s | 0 | 0 | A paper plane lands on a desk. |
+| 2 | 3.75 s | 90 | 113 | A hand unfolds a map. |
+| 3 | 7.50 s | 180 | 225 | A dotted line draws itself back to the desk. |
+| 4 | 11.25 s | 270 | 338 | Refold and launch the plane out of frame. |
+| End | 15 s | 360 | 450 | Loop to the landing. |
+
+Frames count from zero at the exact rates shown. Half frames round up. The end is the first frame outside the clip. Round each cut from its absolute timestamp to avoid cumulative drift. For existing music, check the actual downbeats by ear. The calculator plans a tempo and does not analyze recordings.
+
+For a slower rhythm, try [three five-second shots at 96 BPM](https://pauldotdev.github.io/beat-sync/#0-1-1). Created for Phonon with AI assistance.
+
 ## Source
 
 - `index.html` — portfolio content, navigation, gallery, experience, toolkit, résumé, and contact links.
