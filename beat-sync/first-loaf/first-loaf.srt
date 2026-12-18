@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:02,500
+WIDE   /   Dark bakery, lights flick on
+
+2
+00:00:02,500 --> 00:00:05,000
+CLOSE   /   Flour hits the bench
+
+3
+00:00:05,000 --> 00:00:07,500
+TOP   /   Fold the dough
+
+4
+00:00:07,500 --> 00:00:10,000
+SIDE   /   Slide a tray into the oven
+
+5
+00:00:10,000 --> 00:00:12,500
+DETAIL   /   Lift the first loaf
+
+6
+00:00:12,500 --> 00:00:15,000
+WIDE   /   First customer steps inside
