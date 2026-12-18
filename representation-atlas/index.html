@@ -4,12 +4,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="An independent design concept for exploring women's political representation across Africa.">
 <title>Representation Atlas · MEWC concept</title>
-<link rel="stylesheet" href="style.css?v=indigo1"><script src="data.js" defer></script><script src="geo.js" defer></script><script src="app.js?v=indigo1" defer></script><script src="map.js?v=indigo1" defer></script>
+<meta name="theme-color" content="#171127">
+<link rel="icon" type="image/svg+xml" href="atlas-mark.svg">
+<link rel="preload" href="fonts/space-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=edition1"><script src="data.js" defer></script><script src="geo.js" defer></script><script src="app.js?v=indigo1" defer></script><script src="map.js?v=edition1" defer></script>
 </head>
 <body>
 <a class="skip" href="#explore" data-t="skip">Skip to the explorer</a>
 <header class="mast"><div class="wrap nav">
-<a href="#home" class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="currentColor"/><path d="M8 24c5 0 8-3 12-12 4 9 7 12 12 12M11 28c4 0 7-1 9-4 2 3 5 4 9 4" fill="none" stroke="#fff4e8" stroke-width="2.4" stroke-linecap="round"/></svg><span>Representation Atlas<small data-t="brandSub">MEWC DESIGN CONCEPT</small></span></a>
+<a href="#home" class="brand"><img src="atlas-mark.svg" width="42" height="42" alt=""><span>Representation Atlas<small data-t="brandSub">MEWC DESIGN CONCEPT</small></span></a>
 <nav aria-label="Main"><a href="#map" data-map-t="nav">Africa map</a><a href="#explore" data-t="navExplore">Explorer</a><a href="#archive" data-t="navArchive">Election archive</a><a href="#methods" data-t="navMethods">Sources &amp; methods</a></nav>
 <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button></div>
 </div></header>
@@ -42,7 +45,7 @@
    </div>
    <aside class="map-profile" id="map-profile" aria-labelledby="profile-name">
     <header><span class="eyebrow" data-map-t="profile">COUNTRY BRIEF</span><span class="profile-chip" id="profile-code"></span></header>
-    <div class="country-content"><p id="profile-region"></p><h2 id="profile-name"></h2><div id="profile-metric"></div><p id="profile-count"></p><p id="profile-change"></p></div>
+    <div class="country-content"><p id="profile-region"></p><h2 id="profile-name"></h2><div id="profile-metric"></div><div id="profile-ruler" class="profile-ruler" aria-hidden="true" hidden><div class="ruler-track"><i></i></div><div class="ruler-labels"><span>0%</span><span>50%</span><span>100%</span></div></div><p id="profile-count"></p><p id="profile-change"></p></div>
     <div class="country-links"><a href="#explore" class="button primary" id="profile-explore" data-map-t="compare">Compare in explorer</a><a href="https://data.ipu.org/women-ranking/?date_month=1&amp;date_year=2026" class="text-link" id="profile-source" target="_blank" rel="noopener" data-map-t="source">View IPU source</a><a href="#archive" class="text-link" id="profile-archive" hidden data-map-t="archiveLink">See related MEWC briefings</a></div>
     <button class="share-link" id="profile-share" type="button" data-map-t="share">Copy country link</button><span id="share-status" class="map-sr" role="status"></span><p class="profile-note" data-map-t="profileNote">Lower or single houses only. Published snapshots, not live election results.</p>
    </aside>
@@ -56,8 +59,8 @@
  <article><span class="eyebrow" data-map-t="published">PUBLISHED DATA</span><strong>51</strong><p data-map-t="publishedNote">Countries with figures in the January 2026 snapshot.</p></article>
  <article><span class="eyebrow" data-map-t="context">CONTEXT FIRST</span><strong class="words" data-map-t="contextWord">1 chamber</strong><p data-map-t="contextNote">Compare only lower or single houses on the same date.</p></article>
 </section>
-<section id="explore" class="band explorer" aria-labelledby="explore-title">
-<header class="band-head"><p class="eyebrow" data-t="dataTag">DATA EXPLORER</p><h2 id="explore-title" data-t="dataTitle">Compare representation</h2><p data-t="dataIntro">Compare lower or single chambers at a common date. Fictional candidate data stays separate.</p></header>
+<section id="explore" data-chapter="01" class="band explorer" aria-labelledby="explore-title">
+<header class="band-head"><span class="chapter-number" aria-hidden="true">01</span><p class="eyebrow" data-t="dataTag">DATA EXPLORER</p><h2 id="explore-title" data-t="dataTitle">Compare representation</h2><p data-t="dataIntro">Compare lower or single chambers at a common date. Fictional candidate data stays separate.</p></header>
 <div class="explorer-workbench"><aside class="filters-panel" aria-labelledby="filter-title"><p class="eyebrow" data-style-t="workbench">RESEARCH WORKBENCH</p><h3 id="filter-title" data-style-t="shape">Shape your comparison</h3><div class="control-grid"><label><span data-t="measure">Measure</span><select id="measure"></select></label><label><span data-t="region">Region</span><select id="region"></select></label><label><span data-t="period">Snapshot</span><select id="year"></select></label><label><span data-t="country">Focus country</span><select id="country"></select></label></div><p class="filter-note" data-style-t="filterNote">Choose the same measure and snapshot to compare places fairly.</p></aside>
 <div class="results"><div class="result-head"><div><span id="status" class="pill"></span><h3 id="result-title"></h3><p id="result-meta"></p></div><div class="view-switch" role="group" aria-label="Display"><button type="button" data-view="bars" aria-pressed="true" data-t="barView">Bars</button><button type="button" data-view="dots" aria-pressed="false" data-t="dotView">Dots</button><button type="button" data-view="table" aria-pressed="false" data-t="tableView">Table</button></div></div>
 <div id="chart" aria-labelledby="result-title"></div>
@@ -66,10 +69,10 @@
 <div class="data-footer"><span id="result-count" role="status"></span><button id="download" type="button" class="button quiet" data-t="download">Download CSV</button><button id="reset" type="button" class="button quiet" data-t="reset">Reset filters</button></div>
 </div></div>
 </section>
-<section id="archive" class="band archive" aria-labelledby="archive-title"><header class="band-head"><p class="eyebrow" data-t="archiveTag">ELECTION MONITORING</p><h2 id="archive-title" data-t="archiveTitle">Read beyond the numbers</h2><p data-t="archiveIntro">Selected MEWC briefings put election outcomes in context. This is a sample of the archive, not a complete index.</p></header>
+<section id="archive" data-chapter="02" class="band archive" aria-labelledby="archive-title"><header class="band-head"><span class="chapter-number" aria-hidden="true">02</span><p class="eyebrow" data-t="archiveTag">ELECTION MONITORING</p><h2 id="archive-title" data-t="archiveTitle">Read beyond the numbers</h2><p data-t="archiveIntro">Selected MEWC briefings put election outcomes in context. This is a sample of the archive, not a complete index.</p></header>
 <div class="archive-browser"><div class="archive-controls"><label><span data-t="searchLabel">Search the sample archive</span><input id="search" type="search" autocomplete="off" data-placeholder="searchPlaceholder" placeholder="Try Rwanda, Senegal, or elections"></label><label><span data-t="theme">Theme</span><select id="theme"></select></label><label><span data-t="archiveYear">Report year</span><select id="report-year"></select></label></div><p id="archive-count" role="status" class="count"></p><div id="reports" class="report-grid"></div></div></section>
-<section id="methods" class="band methods" aria-labelledby="methods-title">
- <div class="method-layout"><header class="band-head"><p class="eyebrow" data-t="methodsTag">OPEN DATA &amp; METHODS</p><h2 id="methods-title" data-t="methodsTitle">Know what you’re comparing</h2><p data-t="methodsIntro">Every published record names its source, date and denominator. Download the rows to reuse them with that context intact.</p><span class="provenance-mark" aria-hidden="true"><svg viewBox="0 0 135 70" focusable="false"><path d="M9 60 43 11 73 54 94 24 126 60M17 60 43 24 63 54 94 37 117 60M27 60 43 37 55 54M80 60 94 48 105 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></span></header>
+<section id="methods" data-chapter="03" class="band methods" aria-labelledby="methods-title">
+ <div class="method-layout"><header class="band-head"><span class="chapter-number" aria-hidden="true">03</span><p class="eyebrow" data-t="methodsTag">OPEN DATA &amp; METHODS</p><h2 id="methods-title" data-t="methodsTitle">Know what you’re comparing</h2><p data-t="methodsIntro">Every published record names its source, date and denominator. Download the rows to reuse them with that context intact.</p><span class="provenance-mark" aria-hidden="true"><svg viewBox="0 0 135 70" focusable="false"><path d="M9 60 43 11 73 54 94 24 126 60M17 60 43 24 63 54 94 37 117 60M27 60 43 37 55 54M80 60 94 48 105 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg></span></header>
  <div class="methods-grid">
   <details open><summary><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V8m5 10V4m6 14v-7m5 7V6M2 21h20" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span data-t="m1">Published snapshots</span></summary><div class="method-content"><p data-t="m1p"></p><a id="source26" target="_blank" rel="noopener" data-t="m1link"></a><a id="source25" target="_blank" rel="noopener" data-t="m1link2"></a></div></details>
   <details><summary><span class="method-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 21 20H3L12 3zm0 6v5m0 2.5v1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span data-t="m2">Illustrative records</span></summary><div class="method-content"><p data-t="m2p"></p><p data-t="m2b"></p></div></details>

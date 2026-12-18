@@ -20,6 +20,7 @@ function showProfile(code){
  $("profile-code").textContent=code==="ESH"?"":code;
  $("profile-region").textContent=t(d[3]);$("profile-name").textContent=name(d);
  const metric=$("profile-metric");metric.textContent=v?pct(v[2]):A("missing");metric.classList.toggle("is-missing",!v);
+ const ruler=$("profile-ruler");ruler.hidden=!v;if(v)ruler.style.setProperty("--share",Math.max(0,Math.min(100,v[2]))+"%");
  $("profile-count").textContent=v?A("count")(count(v[0]),count(v[1])):A("missingDesc");$("profile-change").textContent="";
  if(v&&yr==="2026"&&d[6]){const delta=Math.round((v[2]-d[6][2])*10)/10;const number=new Intl.NumberFormat(lang,{maximumFractionDigits:1,signDisplay:"always"}).format(delta);
  $("profile-change").textContent=delta===0?A("equal"):A("was")(pct(d[6][2]),number+" "+A("pp"));}
