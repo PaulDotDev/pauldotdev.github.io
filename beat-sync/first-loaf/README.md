@@ -34,4 +34,4 @@ At 96 BPM, four beats take 2.5 seconds. The six shots fill six bars. Try the rhy
 
 Check the actual downbeats against the picture. Generated music can drift. Lower the music if it masks the bell and compare again. Remove the practice captions before delivery and add any accessibility captions separately. Check the [current plan and usage terms](https://phonon.studio/pricing) before commercial use.
 
-Created for Paul Brooks’s Phonon with AI assistance. The SRT contains shot instructions only. Its six consecutive intervals were checked with FFprobe and converted to WebVTT with FFmpeg for a second timing check. Premiere import was not tested directly.
+A Phonon Studio resource, created with AI assistance. The SRT contains shot instructions only. Its six consecutive intervals were checked with FFprobe and converted to WebVTT with FFmpeg for a second timing check. Premiere import was not tested directly.
