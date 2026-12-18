@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat sync calculator for Reels & Shorts · Phonon</title>
+<meta name="description" content="Fit whole bars of music into a 15, 30 or 60 second edit. Preview a click track, get exact cut times and share a free soundtrack brief.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101519;color:#f6f4ea;font:17px/1.5 system-ui}main{margin:auto;max-width:860px;padding:35px 5%}header,section,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;color:#cefc75;font:bold 14px monospace;letter-spacing:2px}h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.055em;line-height:1.02;margin:45px 0 10px}p,small{color:#c4cdd0}label{flex:1;min-width:145px;font-size:15px}select,button,a{font:inherit;color:inherit;border:1px solid #536064;background:#212a30;padding:12px;border-radius:10px;cursor:pointer}select{width:100%;margin-top:6px}button,a{font-weight:650;text-decoration:none;font-size:15px}button:hover,a:hover{border-color:#cefc75}.cta{background:#cefc75;color:#101519}article{margin:24px 0;padding:22px;border-radius:20px;background:#1a2227}strong{font-size:30px;letter-spacing:-1px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px;margin:20px 0}#grid div{background:#29373d;border-top:3px solid #80dbca;padding:9px;font:15px/1.8 monospace}#grid div:first-child,#grid div:last-child{border-color:#cefc75}h2{letter-spacing:-.04em;margin:0}textarea{width:100%}footer{margin:26px 0;font-size:14px;color:#adbcc1}#status{color:#cefc75}
+</style>
+<main><header>PHONON / EDIT TOOLS <span>01 &nbsp; ♪</span></header>
+<h1>Cut on the beat.</h1>
+<p>Find a tempo that fits your Reel or Short. Every cut below lands on the first beat of a four-beat bar.</p>
+<section>
+<label>Clip length<select id="seconds"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select></label>
+<label>Feel<select id="feel"><option>Late night</option><option>Documentary</option><option>Comedy</option><option>Chase</option></select></label>
+<label>Cut every<select id="stride"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option></select></label>
+</section>
+<article><div class="row"><strong id="tempo"></strong><button id="play">▶ Preview rhythm</button></div>
+<div id="grid"></div><small>Seconds from the first downbeat, rounded to milliseconds. END marks the clip boundary. The last shot may be shorter.</small></article>
+<h2>Your soundtrack prompt</h2><p id="brief"></p>
+<div class="row"><button id="copy">Copy prompt</button><a class="cta" href="https://phonon.studio/?utm_source=beat_sync&utm_medium=referral&utm_campaign=creator_tools">Open Phonon ↗</a><button id="share">Share edit plan</button></div>
+<p id="status" role="status"></p>
+<p>Paste the prompt into Phonon. Line up the first downbeat in your editor and check the generated track against the click. AI music can drift. Check plan rights before commercial use.</p>
+<details><summary>How does the tempo fit?</summary><p>Multiply whole bars by 240 and divide by clip length in seconds. For example, 8 bars in 15 seconds gives 128 BPM. At that tempo, two bars last 3.75 seconds.</p></details>
+<footer>A free tool from Paul Brooks for Phonon · Built with AI assistance. Your edit plan stays in the URL fragment. No uploads required.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), inputs=['seconds','feel','stride'].map(el)
+const styles=['warm electric piano, sub bass and brushed drums','muted piano pulses and soft strings','plucked bass, dry rim clicks and a playful clarinet','driving breakbeats and urgent staccato synths']
+function plan(seconds,feel,stride){
+ const bars=[5,6,8,10][feel]*seconds/15, bpm=bars*240/seconds, cuts=[]
+ for(let i=0;i<bars;i+=stride)cuts.push((i*seconds/bars).toFixed(3))
+ return {bpm,bars,cuts,brief:'Write a '+seconds+'-second instrumental in 4/4 at '+bpm+' BPM. Use '+styles[feel]+'. Start on beat one with no pickup. Keep the middle register sparse for narration. Mark every '+(stride===1?'bar':stride+' bars')+' with a small accent. Resolve in bar '+bars+' with a clean stop. No vocals.'}
+}
+let audio,current
+function stop(){if(audio)audio.close();audio=null;el('play').textContent='▶ Preview rhythm'}
+function render(){
+ stop()
+ const [s,f,k]=inputs
+ current=plan(+s.value,f.selectedIndex,+k.value)
+ el('tempo').textContent=current.bpm+' BPM · '+current.bars+' bars'
+ el('grid').replaceChildren(...[...current.cuts,s.value].map((time,i)=>{
+ const cell=document.createElement('div');cell.append(i===current.cuts.length?'END':'SHOT '+(i+1),document.createElement('br'),time+'s');return cell}))
+ el('brief').textContent=current.brief
+ el('status').textContent=''
+}
+const hash=location.hash.slice(1).split('-')
+inputs.forEach((input,i)=>{if(/^[0-3]$/.test(hash[i])&&input.options[+hash[i]])input.selectedIndex=+hash[i]
+ input.onchange=()=>{render();history.replaceState(null,'','#'+inputs.map(x=>x.selectedIndex).join('-'))}})
+render()
+el('play').onclick=()=>{
+ if(audio)return stop()
+ try{
+ const ctx=audio=new AudioContext(), start=ctx.currentTime+.08
+ el('play').textContent='■ Stop'
+ for(let i=0;i<current.bars*4;i++){
+ const t=start+i*60/current.bpm,o=ctx.createOscillator(),g=ctx.createGain()
+ o.frequency.value=i%4?540:990;g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07)
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.08)
+ if(i===current.bars*4-1)o.onended=()=>{if(ctx===audio)stop()}
+ }
+ }catch{stop();el('status').textContent='Audio unavailable in this browser.'}
+}
+async function copy(value,msg){try{await navigator.clipboard.writeText(value);el('status').textContent=msg}catch{window.prompt('Copy this text',value)}}
+el('copy').onclick=()=>copy(current.brief,'Prompt copied. Paste it in Phonon.')
+el('share').onclick=()=>copy(location.href,'Link copied with your clip length, feel and cut spacing.')
+</script></html>
