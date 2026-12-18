@@ -30,6 +30,7 @@ For a slower rhythm, try [three five-second shots at 96 BPM](https://pauldotdev.
 
 | What to practice | Start here |
 | --- | --- |
+| Hear how rounding loses eight frames in 15 seconds | [Beat Drift · stereo test and Resolve markers](beat-sync/resolve-drift/) |
 | Make a sound arrive six frames before the picture | [The First Loaf · Premiere timing guide](beat-sync/first-loaf/) |
 | Fit a theme around an interview without trimming speech | [Podcast intro calculator · Audacity labels](https://pauldotdev.github.io/beat-sync/podcast/) |
 | Test whether the music changes what a viewer thinks happened | [The Last Bus? · three mixes](https://pauldotdev.github.io/beat-sync/last-bus/) |
