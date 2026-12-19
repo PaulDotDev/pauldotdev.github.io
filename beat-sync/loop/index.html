@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Keep a reverb tail in a short music loop. Compare two edits, wrap the decay over the first beat and download a WAV. Works locally in your browser.">
+<title>Loop a song without losing the last note | Phonon Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeee6;color:#172f2c;font:17px/1.55 system-ui,sans-serif}
+main{width:min(94%,760px);margin:36px auto}h1,h2,p{margin:0 0 14px}h1{font:normal clamp(2.45rem,7.5vw,4.2rem)/1.03 Georgia,serif;letter-spacing:-.042em;margin-top:18px}
+h2{font-size:1.25rem;line-height:1.24}small,.k{font:700 .78rem/1.4 monospace;letter-spacing:.08em}
+section{background:#163732;color:#fafaf2;padding:clamp(16px,4vw,32px);border-radius:22px;margin:24px 0}
+.k{color:#bce6bd}button,input{font:inherit}button{cursor:pointer;padding:11px 17px;border:1px solid #96b6b0;color:inherit;background:transparent;border-radius:9px;font-weight:600;font-size:.92rem}
+button:disabled{opacity:.5;cursor:default}button:hover:enabled{border-color:white}button:focus-visible,input:focus-visible{outline:3px solid #ffb996;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#wrap,#save{background:#bce6bd;color:#12332e;border-color:transparent}
+#track{display:flex;height:44px;margin:12px 0 6px;gap:3px}#track span{background:#bce6bd;border-radius:6px}#track span+span{background:repeating-linear-gradient(120deg,#f3a580 0 6px,#ffbe97 6px 12px)}
+#info,#state,#format{font-size:.92rem;margin:8px 0 14px}#state{color:#ffcca8;min-height:1.6em}details{border-top:1px solid #557672;padding-top:14px;margin-top:18px}
+summary{cursor:pointer;font-weight:bold}input{max-width:100%;display:block;margin:.4em 0 1em}input[type=number]{background:white;color:#12332e;border:0;border-radius:6px;padding:8px;width:10em}
+a{color:#065b52;text-underline-offset:3px}li{margin-bottom:10px}article,footer{padding:8px 3%}footer{margin:16px 0;font-size:.88rem;border-top:1px solid #bdc6c1;padding-top:18px}
+</style></head>
+<body><main>
+<small>PHONON STUDIO &nbsp; / &nbsp; EDITING BY EAR</small>
+<h1>Keep the last note<br>when the loop restarts.</h1>
+<p>A bell rings half a second before the cut. Listen for its echo as the music starts again. Can you keep the echo without adding a single frame?</p>
+<section aria-label="Loop workbench">
+<div class="k" id="name">PRACTICE TRACK &nbsp; / &nbsp; GLASSHOUSE</div>
+<div id="track" aria-hidden="true"><span></span><span></span></div>
+<p id="info"></p>
+<p>Both previews start near the end and cross the join once. Start with your volume low.</p>
+<div class="row"><button id="cut">A · Hard cut</button><button id="wrap">B · Wrap tail</button><button id="stop">Stop</button></div>
+<p id="state" role="status"></p>
+<div class="row"><button id="save">Download loop WAV</button><button id="original">Practice source WAV</button></div>
+<details><summary>Use your own recording</summary>
+<p id="format">Choose a 16-bit PCM WAV, mono or stereo, 44.1 or 48 kHz, up to 24 MiB. Begin exactly on beat one. Include only the decaying sound after the loop ends. Files stay in this tab.</p>
+<label>Source WAV<input id="file" type="file" accept=".wav,audio/wav" aria-describedby="format"></label>
+<label>Loop end in seconds<input id="end" type="number" min="0.25" step="any" value="8"></label>
+<div class="row"><button id="apply">Apply timing</button><button id="reset">Reset to practice</button></div>
+<p style="margin-top:12px">Use 0.25 seconds or more. Leave between 0.05 seconds and one loop length for the tail. Listen again after changing timing. A new beat or voice in the tail will repeat over the opening.</p>
+</details>
+<noscript>Enable JavaScript for playback and WAV export. The manual lesson below also works without it.</noscript>
+</section>
+<article>
+<h2>Try it in an eight-second product reel</h2>
+<p>Film a glass turning on a table. Lock the camera and mark the starting position with tape. At 30 frames per second, let one full turn take 240 frames. Trim before the starting pose appears a second time.</p>
+<ol>
+<li><b>Count four bars.</b> At 120 BPM in 4/4, the downbeats of each bar land at 0, 2, 4 and 6 seconds. Use those points to check each quarter turn. Catch a reflection on the bell at 7.5 seconds, frame 225.</li>
+<li><b>Move the echo.</b> Import the ten-second practice source. Split at 8 seconds. Move the last two seconds to a separate track at zero. Keep the original first eight seconds underneath. Fade just the tip of the echo to silence if it ends abruptly.</li>
+<li><b>Check the repeat.</b> Play three copies end to end. Listen at 8 and 16 seconds with the picture hidden. If the opening gets louder, reduce both tracks together. For an opening from silence, use the unwrapped first pass, then repeat the wrapped edit.</li>
+</ol>
+<h2>What the download does</h2>
+<p>The tool adds the tail to the start sample by sample. It softens the first 3 ms of the dry track and the last 10 ms of the tail, then reduces the whole mix only if needed for headroom. The export preserves the source sample rate and channel count. The seam depends on your recording and player. This method cannot repair missing audio or prevent a platform from adding a playback gap.</p>
+<p>The original Glasshouse recording and its loop are free to use and adapt in personal or commercial projects without credit. Use your own files only if you have permission.</p>
+</article>
+<footer>A free lesson from <a href="https://phonon.studio/?utm_source=loop_lab&amp;utm_medium=lesson&amp;utm_campaign=glasshouse">Phonon Studio</a>, created with AI assistance. The practice audio is synthesized in this page. No upload, account or external audio library.</footer>
+</main>
+<script>
+'use strict';
+function practice(){
+ const sr=44100,x=new Float32Array(10*sr);
+ for(const [start,hz,amp,decay] of [[0,196,.17,.48],[1,294,.12,.45],[2,247,.17,.55],[3.5,370,.09,.32],[4,220,.15,.55],[5,330,.1,.45],[6,147,.16,.62],[7.5,659,.17,.82]]){
+  for(let i=start*sr;i<x.length;i++){
+   const t=i/sr-start,p=2*Math.PI*hz*t;
+   x[i]+=amp*Math.min(1,180*t)*Math.exp(-t/decay)*(Math.sin(p)+.32*Math.sin(2.007*p)+.15*Math.sin(3.1*p));
+  }
+ }
+ return {sr,channels:[x]};
+}
+function parse(bytes){
+ const d=new DataView(bytes),tag=i=>d.getUint32(i,false),u=i=>d.getUint32(i,true),s=i=>d.getUint16(i,true);
+ const bad=()=>{throw Error('Choose a complete 16-bit PCM WAV, mono or stereo, at 44.1 or 48 kHz.')};
+ if(d.byteLength<44||tag(0)!==0x52494646||tag(8)!==0x57415645||u(4)+8!==d.byteLength)bad();
+ let sr,c,pos,len;
+ for(let i=12;i<d.byteLength;){
+  if(i+8>d.byteLength)bad();
+  const n=u(i+4),j=i+8;
+  if(j+n>d.byteLength)bad();
+  if(tag(i)===0x666d7420){
+   if(sr||n<16||s(j)!==1||s(j+14)!==16)bad();
+   c=s(j+2);sr=u(j+4);
+   if(![1,2].includes(c)||![44100,48000].includes(sr)||s(j+12)!==2*c||u(j+8)!==2*c*sr)bad();
+  }
+  if(tag(i)===0x64617461){if(pos)bad();pos=j;len=n}
+  i=j+n+(n%2);
+ }
+ if(!sr||!len||len%(2*c))bad();
+ return {sr,channels:Array.from({length:c},(_,k)=>Float32Array.from({length:len/(2*c)},(_,i)=>d.getInt16(pos+2*(i*c+k),true)/32768))};
+}
+function mix({sr,channels},seconds){
+ const n=Math.round(seconds*sr),m=channels[0].length-n;
+ if(!Number.isFinite(n)||n<.25*sr||m<.05*sr||m>n)throw Error('Adjust the loop end. Leave 0.05 seconds to one loop length of decay after it.');
+ const dry=channels.map(x=>x.slice(0,n)),wet=dry.map(x=>x.slice());
+ let peak=0;
+ wet.forEach((y,k)=>{
+  for(let i=0;i<m;i++)y[i]=y[i]*Math.min(1,i/(.003*sr))+channels[k][n+i]*Math.min(1,(m-1-i)/(.01*sr));
+  for(const v of y)peak=Math.max(peak,Math.abs(v));
+ });
+ const gain=peak > .96 ? .96/peak : 1;
+ for(const y of wet)for(let i=0;i<n;i++)y[i]*=gain;
+ return {sr,dry,wet,gain,n,m};
+}
+function wav(sr,channels){
+ const c=channels.length,n=channels[0].length,size=n*c*2,bytes=new ArrayBuffer(44+size),d=new DataView(bytes);
+ const tag=(i,t)=>d.setUint32(i,t),u=(i,v)=>d.setUint32(i,v,true),s=(i,v)=>d.setUint16(i,v,true);
+ tag(0,0x52494646);u(4,36+size);tag(8,0x57415645);tag(12,0x666d7420);u(16,16);s(20,1);s(22,c);u(24,sr);u(28,sr*c*2);s(32,c*2);s(34,16);tag(36,0x64617461);u(40,size);
+ for(let i=0;i<n;i++)for(let k=0;k<c;k++)d.setInt16(44+2*(i*c+k),Math.max(-32768,Math.min(32767,Math.round(channels[k][i]*32768))),true);
+ return bytes;
+}
+const el=id=>document.getElementById(id);
+let src=practice(),result,context,node,version=0,custom=false;
+const say=t=>el('state').textContent=t;
+function stop(){if(node){node.onended=null;node.stop();node=null}say('')}
+function clearMix(){stop();result=null;for(const id of ['cut','wrap','save'])el(id).disabled=true;el('track').hidden=true;el('track').style.display='none';el('info').textContent=''}
+function apply(){
+ clearMix();
+ if(!src)return say('Choose a WAV or reset to practice.');
+ try{
+  result=mix(src,Number(el('end').value));
+  const {sr,n,m,gain}=result;
+  const bar=el('track');bar.hidden=false;bar.style.display='flex';bar.children[0].style.flex=n;bar.children[1].style.flex=m;
+  el('info').textContent='Loop '+(n/sr).toFixed(3)+' s  /  Tail '+(m/sr).toFixed(3)+' s  /  '+sr+' Hz  /  '+(20*Math.log10(gain)).toFixed(1)+' dB gain';
+  for(const id of ['cut','wrap','save'])el(id).disabled=false;
+  say('Ready. Compare A and B.');
+ }catch(e){say(e.message)}
+}
+function play(key){
+ stop();
+ try{
+  context??=new AudioContext();context.resume().catch(()=>say('Audio unavailable. Try downloading the WAV.'));
+  const {sr,n}=result,a=result[key],l=Math.min(n,2*sr),b=context.createBuffer(a.length,2*l,sr);
+  a.forEach((x,k)=>{const y=b.getChannelData(k);y.set(x.subarray(n-l));y.set(x.subarray(0,l),l);
+   for(let i=0;i<256;i++){y[i]*=i/256;y[2*l-1-i]*=i/256}});
+  node=context.createBufferSource();node.buffer=b;node.connect(context.destination);
+  node.onended=()=>{node=null;say('Preview complete.')};node.start();say((key==='dry'?'Hard cut':'Wrapped tail')+' · Join at '+(l/sr).toFixed(3)+' s');
+ }catch(e){say('Playback unavailable. Try downloading the WAV.')}
+}
+function download(sr,a,name){
+ const url=URL.createObjectURL(new Blob([wav(sr,a)],{type:'audio/wav'})),anchor=document.createElement('a');
+ anchor.href=url;anchor.download=name;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+el('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const v=++version;clearMix();src=null;el('name').textContent='LOCAL WAV';say('Reading locally…');
+ try{
+  if(file.size>24*1024*1024)throw Error('Choose a file up to 24 MiB.');
+  const data=await file.arrayBuffer();if(v!==version)return;
+  src=parse(data);custom=true;el('end').value='';el('info').textContent='Source length '+(src.channels[0].length/src.sr).toFixed(3)+' s';say('Enter the loop end and apply timing.');
+ }catch(err){if(v===version)say(err.message)}
+};
+el('end').oninput=()=>{clearMix();say('Apply timing before previewing or exporting.')};
+el('apply').onclick=apply;
+el('reset').onclick=()=>{version++;el('file').value='';custom=false;src=practice();el('name').textContent='PRACTICE TRACK / GLASSHOUSE';el('end').value='8';apply()};
+el('cut').onclick=()=>play('dry');el('wrap').onclick=()=>play('wet');el('stop').onclick=stop;
+el('save').onclick=()=>download(result.sr,result.wet,custom?'wrapped-loop.wav':'glasshouse-loop.wav');
+el('original').onclick=()=>{const p=practice();download(p.sr,p.channels,'glasshouse-source.wav')};
+apply();
+</script></body></html>
