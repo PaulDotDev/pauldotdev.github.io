@@ -30,6 +30,8 @@ For a slower rhythm, try [three five-second shots at 96 BPM](https://pauldotdev.
 
 | What to practice | Start here |
 | --- | --- |
+| Keep the last bell ringing across an eight-second video loop | [Glasshouse · compare two edits and export a WAV](https://pauldotdev.github.io/beat-sync/loop/?utm_source=github&utm_medium=readme&utm_campaign=glasshouse) |
+| Hear two different meters in six steady clicks | [Six Pulses · listening quiz](https://pauldotdev.github.io/beat-sync/six-pulses/?utm_source=github&utm_medium=readme&utm_campaign=meter) |
 | Hear how rounding loses eight frames in 15 seconds | [Beat Drift · stereo test and Resolve markers](beat-sync/resolve-drift/) |
 | Make a sound arrive six frames before the picture | [The First Loaf · Premiere timing guide](beat-sync/first-loaf/) |
 | Fit a theme around an interview without trimming speech | [Podcast intro calculator · Audacity labels](https://pauldotdev.github.io/beat-sync/podcast/) |
